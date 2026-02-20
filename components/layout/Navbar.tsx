@@ -3,30 +3,22 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
-interface NavbarProps {
-  variant?: 'transparent' | 'solid';
-}
-
-export default function Navbar({ variant = 'solid' }: NavbarProps) {
+export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+      setIsScrolled(window.scrollY > 50);
     };
 
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const isHome = variant === 'transparent';
-  // If we are on Home (transparent variant), we use the scroll state to toggle styles.
-  // If we are on Catalog (solid), we always use the solid white/dark style.
+  const isHome = pathname === '/';
   const isTransparent = isHome && !isScrolled;
 
   return (
@@ -80,7 +72,7 @@ export default function Navbar({ variant = 'solid' }: NavbarProps) {
               </div>
             </nav>
 
-            {/* Mobile Menu Trigger (replaces nav on small screens) */}
+            {/* Mobile Menu Trigger */}
             <button className='lg:hidden'>
               <span className='material-symbols-outlined'>menu</span>
             </button>
