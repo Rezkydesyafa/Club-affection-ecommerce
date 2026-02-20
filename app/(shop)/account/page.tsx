@@ -2,9 +2,13 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import AuthModal from '@/components/auth/AuthModal';
 
 export default function AccountPage() {
   const [activeTab, setActiveTab] = useState<'orders' | 'wishlist'>('orders');
+  const [showAuthModal, setShowAuthModal] = useState<
+    'login' | 'register' | null
+  >(null);
 
   return (
     <div className='bg-[#F7F7F7] min-h-screen pt-[130px] pb-16'>
@@ -26,10 +30,16 @@ export default function AccountPage() {
             </p>
           </div>
           <div className='flex items-center gap-3 shrink-0'>
-            <button className='px-6 py-2.5 bg-transparent border border-primary text-primary hover:bg-primary/5 dark:hover:bg-primary/10 text-xs font-bold uppercase tracking-widest rounded-sm transition-colors'>
+            <button
+              onClick={() => setShowAuthModal('login')}
+              className='px-6 py-2.5 bg-transparent border border-primary text-primary hover:bg-primary/5 dark:hover:bg-primary/10 text-xs font-bold uppercase tracking-widest rounded-sm transition-colors'
+            >
               Login
             </button>
-            <button className='px-6 py-2.5 bg-primary hover:bg-green-700 text-white border border-primary text-xs font-bold uppercase tracking-widest rounded-sm shadow-sm transition-colors'>
+            <button
+              onClick={() => setShowAuthModal('register')}
+              className='px-6 py-2.5 bg-[#1da046] hover:bg-green-700 text-white border border-[#1da046] text-xs font-bold uppercase tracking-widest rounded-sm shadow-sm transition-colors'
+            >
               Signup
             </button>
           </div>
@@ -119,6 +129,13 @@ export default function AccountPage() {
           </div>
         </div>
       </div>
+
+      {/* Auth Modal (Login/Register) */}
+      <AuthModal
+        isOpen={showAuthModal !== null}
+        initialMode={showAuthModal || 'login'}
+        onClose={() => setShowAuthModal(null)}
+      />
     </div>
   );
 }
