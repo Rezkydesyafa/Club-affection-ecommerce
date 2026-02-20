@@ -85,9 +85,12 @@ export default function Navbar() {
               <span className='material-symbols-outlined text-2xl'>search</span>
             </button>
 
-            <button className='hover:opacity-70 transition-opacity'>
+            <Link
+              href='/account'
+              className='hover:opacity-70 transition-opacity'
+            >
               <span className='material-symbols-outlined text-2xl'>person</span>
-            </button>
+            </Link>
 
             <div className='relative cursor-pointer group hover:opacity-70 transition-opacity'>
               <span className='material-symbols-outlined text-2xl'>
