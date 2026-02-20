@@ -15,12 +15,23 @@ export default function ProductCard({
 }: ProductCardProps) {
   return (
     <div
-      className={`group flex flex-col bg-white dark:bg-gray-900 rounded-sm overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-100 dark:border-gray-800 ${variant === 'home' ? 'cursor-pointer' : ''}`}
+      className={`group flex flex-col bg-white dark:bg-gray-900 rounded-sm overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-100 dark:border-gray-800 ${
+        variant === 'home' && !product.soldOut ? 'cursor-pointer' : ''
+      } ${product.soldOut ? 'opacity-75 pointer-events-none' : ''}`}
     >
       {/* Image Container */}
       <div className='relative aspect-4/5 w-full bg-white dark:bg-gray-900 flex items-center justify-center overflow-hidden'>
-        {/* Primary Badge */}
-        {product.badge && (
+        {/* Sold Out Badge */}
+        {product.soldOut && (
+          <div className='absolute top-4 left-4 z-20'>
+            <span className='bg-black text-white text-[10px] font-extrabold px-3 py-1.5 uppercase tracking-widest'>
+              Sold Out
+            </span>
+          </div>
+        )}
+
+        {/* Primary Badge (Hide if Sold Out) */}
+        {!product.soldOut && product.badge && (
           <div className='absolute bottom-4 left-4 z-10'>
             <span
               className={`${product.badge === 'Free' ? 'bg-[#1d4ed8] text-[#facc15]' : product.badgeColor || 'bg-black text-white'} text-[10px] font-extrabold px-2 py-1 uppercase tracking-widest italic`}
@@ -36,19 +47,20 @@ export default function ProductCard({
             src={product.image}
             alt={product.name}
             fill
-            className={`object-cover drop-shadow-sm ${product.blend ? 'mix-blend-multiply dark:mix-blend-normal' : ''}`}
+            className={`object-cover drop-shadow-sm ${product.blend ? 'mix-blend-multiply dark:mix-blend-normal' : ''} ${product.soldOut ? 'grayscale-50 opacity-80' : ''}`}
             sizes='(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'
           />
         </div>
 
-        {/* Slide-Up Buy Button Overlay */}
-        {(product.action === 'Buy' || variant === 'home') && (
-          <div className='absolute bottom-0 left-0 right-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300 z-20'>
-            <button className='bg-[#1da046] hover:bg-green-700 text-white w-full font-bold text-xs py-4 uppercase tracking-widest transition-colors shadow-md'>
-              {product.action || 'Buy'}
-            </button>
-          </div>
-        )}
+        {/* Slide-Up Buy Button Overlay (Hide if Sold Out) */}
+        {!product.soldOut &&
+          (product.action === 'Buy' || variant === 'home') && (
+            <div className='absolute bottom-0 left-0 right-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300 z-20'>
+              <button className='bg-[#1da046] hover:bg-green-700 text-white w-full font-bold text-xs py-4 uppercase tracking-widest transition-colors shadow-md'>
+                {product.action || 'Buy'}
+              </button>
+            </div>
+          )}
       </div>
 
       {/* Product Info */}

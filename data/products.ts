@@ -69,6 +69,7 @@ export const HOME_PRODUCTS: Product[] = [
     badge: 'Sold Out',
     badgeColor: 'bg-black',
     blend: true,
+    soldOut: true,
   },
   {
     id: 8,
@@ -79,6 +80,7 @@ export const HOME_PRODUCTS: Product[] = [
     badge: 'Sold Out',
     badgeColor: 'bg-black',
     blend: true,
+    soldOut: true,
   },
   {
     id: 9,
@@ -90,6 +92,7 @@ export const HOME_PRODUCTS: Product[] = [
     badgeColor: 'bg-black',
     blend: true,
     action: 'Notify Me',
+    soldOut: true,
   },
 ];
 
@@ -161,5 +164,6 @@ export const CATALOG_PRODUCTS: Product[] = [
     badge: 'Sold Out',
     badgeColor: 'bg-black',
     opacity: true,
+    soldOut: true,
   },
 ];
