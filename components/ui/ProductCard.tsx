@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { Product } from '@/types/product';
 
 interface ProductCardProps {
@@ -13,8 +14,14 @@ export default function ProductCard({
   product,
   variant = 'catalog',
 }: ProductCardProps) {
+  const slug = product.name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+
   return (
-    <div
+    <Link
+      href={`/products/${slug}`}
       className={`group flex flex-col bg-white dark:bg-gray-900 rounded-sm overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-100 dark:border-gray-800 ${
         !product.soldOut ? 'cursor-pointer' : ''
       } ${product.soldOut ? 'opacity-75 pointer-events-none' : ''}`}
@@ -81,6 +88,6 @@ export default function ProductCard({
           {product.price}
         </p>
       </div>
-    </div>
+    </Link>
   );
 }
