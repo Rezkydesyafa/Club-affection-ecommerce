@@ -10,6 +10,8 @@ interface ProductDetailProps {
 
 export default function ProductDetail({ slug }: ProductDetailProps) {
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
+  const [showWhatsAppPopup, setShowWhatsAppPopup] = useState<boolean>(false);
+  const [showVoucherPopup, setShowVoucherPopup] = useState<boolean>(false);
 
   // Find product by slug
   const product = PRODUCTS.find((p) => {
@@ -77,9 +79,6 @@ export default function ProductDetail({ slug }: ProductDetailProps) {
           <p className='text-[10px] text-gray-500 dark:text-gray-400 mb-2 uppercase tracking-widest'>
             (Centimeters)
           </p>
-          <h4 className='font-display font-medium mb-3 uppercase tracking-wide'>
-            Tank Top
-          </h4>
 
           <div className='border-2 border-black dark:border-white text-sm font-bold'>
             <div className='grid grid-cols-3 border-b-2 border-black dark:border-white bg-gray-50 dark:bg-[#1e1e1e]'>
@@ -176,7 +175,10 @@ export default function ProductDetail({ slug }: ProductDetailProps) {
           </button>
         </div>
 
-        <div className='bg-gray-50 dark:bg-gray-800/50 border border-gray-100 dark:border-gray-800 rounded-sm p-3 flex items-center justify-between mb-8 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800 transition'>
+        <div
+          onClick={() => setShowVoucherPopup(true)}
+          className='bg-gray-50 dark:bg-gray-800/50 border border-gray-100 dark:border-gray-800 rounded-sm p-3 flex items-center justify-between mb-8 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800 transition'
+        >
           <div className='flex items-center space-x-3'>
             <span className='material-icons-outlined text-gray-500 dark:text-gray-400'>
               confirmation_number
@@ -273,7 +275,10 @@ export default function ProductDetail({ slug }: ProductDetailProps) {
         </div>
 
         <div className='mt-8'>
-          <button className='w-full border-2 border-gray-200 dark:border-gray-800 text-gray-600 dark:text-gray-300 hover:text-primary hover:border-primary dark:hover:border-primary transition py-3 rounded-sm flex items-center justify-center space-x-2 text-xs font-bold'>
+          <button
+            onClick={() => setShowWhatsAppPopup(true)}
+            className='w-full border-2 border-gray-200 dark:border-gray-800 text-gray-600 dark:text-gray-300 hover:text-primary hover:border-primary dark:hover:border-primary transition py-3 rounded-sm flex items-center justify-center space-x-2 text-xs font-bold'
+          >
             <span className='material-icons-outlined text-base'>
               chat_bubble_outline
             </span>
@@ -281,6 +286,115 @@ export default function ProductDetail({ slug }: ProductDetailProps) {
           </button>
         </div>
       </aside>
+
+      {/* WhatsApp Modal Popup */}
+      {showWhatsAppPopup && (
+        <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4'>
+          <div className='bg-white dark:bg-[#1e1e1e] p-8 rounded-sm shadow-xl max-w-sm w-full border border-gray-100 dark:border-gray-800 text-center relative animate-in fade-in zoom-in duration-200'>
+            <button
+              onClick={() => setShowWhatsAppPopup(false)}
+              className='absolute top-4 right-4 text-gray-400 hover:text-black dark:hover:text-white transition'
+            >
+              <span className='material-icons-outlined text-xl'>close</span>
+            </button>
+            <div className='w-16 h-16 bg-green-100 dark:bg-green-900/30 text-[#25D366] rounded-full flex items-center justify-center mx-auto mb-4'>
+              <span className='material-icons-outlined text-3xl'>forum</span>
+            </div>
+            <h3 className='text-xl font-display font-medium uppercase tracking-wide mb-2 line-clamp-1'>
+              WhatsApp Support
+            </h3>
+            <p className='text-xs font-bold text-gray-600 dark:text-gray-400 mb-8 leading-relaxed'>
+              You are about to be redirected to WhatsApp to chat with our
+              customer service.
+              <br />
+              <br />
+              Continue?
+            </p>
+            <div className='flex gap-3'>
+              <button
+                onClick={() => setShowWhatsAppPopup(false)}
+                className='flex-1 py-3 border border-gray-200 dark:border-gray-800 text-xs font-bold uppercase tracking-widest hover:bg-gray-50 dark:hover:bg-gray-800 transition rounded-sm text-gray-700 dark:text-gray-300'
+              >
+                Cancel
+              </button>
+              <a
+                href={`https://wa.me/6281234567890?text=${encodeURIComponent(`Hi Club Affection, I'm interested in the product: ${title}`)}`}
+                target='_blank'
+                rel='noopener noreferrer'
+                onClick={() => setShowWhatsAppPopup(false)}
+                className='flex-1 py-3 bg-[#25D366] hover:bg-green-500 text-white text-xs font-bold uppercase tracking-widest transition rounded-sm flex items-center justify-center shadow-md border-b-4 border-green-700 active:border-b-0 active:translate-y-1'
+              >
+                Chat
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Voucher Modal Popup */}
+      {showVoucherPopup && (
+        <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4 text-left'>
+          <div className='bg-white dark:bg-[#121212] p-8 mt-10 rounded-sm shadow-2xl max-w-sm w-full relative animate-in fade-in zoom-in duration-300'>
+            <button
+              onClick={() => setShowVoucherPopup(false)}
+              className='absolute top-5 right-5 text-gray-400 hover:text-black dark:hover:text-white transition'
+            >
+              <span className='material-icons-outlined text-lg'>close</span>
+            </button>
+
+            <div className='mb-8 text-center'>
+              <h3 className='text-lg font-display font-medium uppercase tracking-widest mb-1'>
+                Vouchers
+              </h3>
+              <p className='text-[10px] uppercase tracking-widest text-gray-500 dark:text-gray-400'>
+                Apply available discounts
+              </p>
+            </div>
+
+            <div className='space-y-4 mb-8'>
+              {/* Voucher Item */}
+              <div className='border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-[#1a1a1a] rounded-sm p-4 flex items-center justify-between group hover:border-black dark:hover:border-white transition-colors'>
+                <div>
+                  <p className='font-bold text-sm uppercase tracking-widest mb-1 text-black dark:text-white'>
+                    CLUBNEW10
+                  </p>
+                  <p className='text-[10px] text-gray-500 dark:text-gray-400'>
+                    10% off your first purchase
+                  </p>
+                </div>
+                <button
+                  onClick={() => setShowVoucherPopup(false)}
+                  className='text-[10px] font-bold px-4 py-2 uppercase tracking-widest border border-black dark:border-white text-black dark:text-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors rounded-sm'
+                >
+                  Apply
+                </button>
+              </div>
+
+              {/* Another Voucher Item */}
+              <div className='border border-gray-100 dark:border-gray-800 bg-transparent rounded-sm p-4 flex items-center justify-between opacity-50'>
+                <div>
+                  <p className='font-bold text-sm uppercase tracking-widest mb-1 text-gray-500'>
+                    FREESHIP
+                  </p>
+                  <p className='text-[10px] text-gray-500'>
+                    Min. spend Rp 500,000
+                  </p>
+                </div>
+                <span className='text-[10px] font-bold px-2 py-2 uppercase tracking-widest text-gray-400'>
+                  Locked
+                </span>
+              </div>
+            </div>
+
+            <button
+              onClick={() => setShowVoucherPopup(false)}
+              className='w-full py-3 text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-black dark:hover:text-white transition'
+            >
+              Back to Product
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
