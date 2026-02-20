@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 export default function AboutPage() {
   return (
-    <div className='container mx-auto px-4 lg:px-8 py-16 max-w-3xl'>
+    <div className='container mx-auto px-4 lg:px-8 pt-[172px] pb-16 max-w-3xl'>
       <h1 className='text-3xl font-bold tracking-tight mb-6'>
         About Club Affection
       </h1>
