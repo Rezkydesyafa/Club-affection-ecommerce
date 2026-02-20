@@ -10,4 +10,5 @@ export interface Product {
   action?: string; // 'Buy' or 'Notify Me'
   blend?: boolean;
   opacity?: boolean;
+  soldOut?: boolean;
 }

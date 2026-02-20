@@ -25,19 +25,20 @@ export default function Navbar() {
     <>
       {/* Fixed Top Bar */}
       <div className='fixed top-0 left-0 right-0 h-[48px] bg-black text-white flex items-center justify-center text-sm font-medium tracking-wide z-50'>
-        Club Affection Official
+        <Link href='/' className='hover:opacity-75 transition-opacity'>
+          Club Affection Official
+        </Link>
       </div>
 
       {/* Main Navbar */}
       <header
-        className={`
-        fixed top-[48px] right-0 z-40 transition-all duration-300 left-0 lg:left-64
-        ${
+        className={`fixed top-[48px] right-0 z-40 transition-all duration-300 ${
+          isHome ? 'left-0 lg:left-64' : 'left-0'
+        } ${
           isTransparent
             ? 'bg-transparent text-white'
             : 'bg-white dark:bg-gray-900 text-black dark:text-white '
-        }
-      `}
+        }`}
       >
         <div
           className={`
@@ -80,18 +81,6 @@ export default function Navbar() {
 
           {/* Right: Icons */}
           <div className='flex items-center space-x-6'>
-            {/* Currency */}
-            <div className='flex items-center space-x-2 text-sm font-medium cursor-pointer'>
-              <Image
-                alt='Indonesia Flag'
-                className='w-5 h-3.5 shadow-sm'
-                src='https://lh3.googleusercontent.com/aida-public/AB6AXuBIYZguxFGuIyqElem0pEQRe9rO5SguqqGOMH1L_WdTP9wKbPl-Ch7AwGxD283M8-pGOEUk9wbs8uFRLyh4RXjsgPH_4Je_isY4YbSondLkAcNCiAP3pn_3AlgG3vmyCCb5SJQrCY3H1ulZPk8Uj74MMe08jsu1m2mI0-MpRN05CxE9LH2_Db3yuujNglTkkxUl6naEOZGbh2t9gwFnaIdNgw7ZBUx891r_6NJWgbP2YDCncTnGFjcg8OVoucVUR_T9m4Y83vwXJ6oc'
-                width={20}
-                height={14}
-              />
-              <span>IDR</span>
-            </div>
-
             <button className='hidden lg:block hover:opacity-70 transition-opacity'>
               <span className='material-symbols-outlined text-2xl'>search</span>
             </button>

@@ -1,61 +1,60 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
 
 export default function Sidebar() {
   return (
-    <aside className='w-full lg:w-64 flex-shrink-0 space-y-8 hidden lg:block'>
-      <nav className='space-y-4 text-sm font-medium'>
-        <div className='cursor-pointer hover:text-primary transition-colors'>
-          Product
-        </div>
-        <div className='flex items-center justify-between cursor-pointer hover:text-primary transition-colors'>
-          <span>MEN</span>
-          <span className='material-icons-outlined text-base'>expand_more</span>
-        </div>
-      </nav>
-
-      <div className='space-y-6'>
+    <aside className='w-full lg:w-[220px] shrink-0 space-y-12 hidden lg:block'>
+      <div className='space-y-10'>
         {/* Search */}
-        <div className='relative'>
-          <span className='absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400'>
-            <span className='material-icons-outlined text-lg'>search</span>
+        <div className='relative group'>
+          <span className='absolute inset-y-0 left-0 flex items-center text-gray-400 group-hover:text-black dark:group-hover:text-white transition-colors'>
+            <span className='material-symbols-outlined text-[18px]'>
+              search
+            </span>
           </span>
           <input
-            className='w-full py-2.5 pl-10 pr-4 text-sm border border-gray-200 dark:border-gray-700 rounded-md bg-transparent focus:ring-1 focus:ring-primary focus:border-primary placeholder-gray-400 dark:placeholder-gray-500 outline-none'
-            placeholder='Search'
+            className='w-full py-2 pl-8 pr-4 text-xs tracking-wider border-b border-gray-200 dark:border-gray-800 bg-transparent focus:border-black dark:focus:border-white placeholder-gray-400 outline-none transition-colors'
+            placeholder='FIND PRODUCTS...'
             type='text'
           />
         </div>
 
         {/* Product Type */}
-        <div className='border-b border-gray-100 dark:border-gray-800 pb-4'>
-          <div className='flex items-center justify-between mb-3 cursor-pointer'>
-            <h3 className='text-sm font-medium'>Product Type</h3>
-            <span className='material-icons-outlined text-base text-gray-400'>
-              expand_less
+        <div className='pb-2'>
+          <div className='flex items-center justify-between mb-5 cursor-pointer group'>
+            <h3 className='text-[10px] font-bold tracking-widest uppercase text-black dark:text-white'>
+              Product Type
+            </h3>
+            <span className='material-symbols-outlined text-[16px] text-gray-400 group-hover:text-black dark:group-hover:text-white transition-colors'>
+              remove
             </span>
           </div>
-          <div className='space-y-2'>
+          <div className='space-y-3'>
             <label className='flex items-center space-x-3 cursor-pointer group'>
-              <input
-                defaultChecked
-                className='w-4 h-4 text-primary border-gray-300 focus:ring-primary appearance-none rounded-full border'
-                name='product_type'
-                type='radio'
-              />
-              <span className='text-sm text-primary font-medium'>
+              <div className='relative flex items-center justify-center'>
+                <input
+                  defaultChecked
+                  className='peer w-3.5 h-3.5 appearance-none rounded-full border border-gray-300 checked:border-black dark:checked:border-white transition-all cursor-pointer'
+                  name='product_type'
+                  type='radio'
+                />
+                <div className='absolute w-1.5 h-1.5 rounded-full bg-black dark:bg-white opacity-0 peer-checked:opacity-100 transition-opacity'></div>
+              </div>
+              <span className='text-xs text-black dark:text-white group-hover:opacity-70 transition-opacity'>
                 All Products
               </span>
             </label>
             <label className='flex items-center space-x-3 cursor-pointer group'>
-              <input
-                className='w-4 h-4 text-primary border-gray-300 focus:ring-primary appearance-none rounded-full border'
-                name='product_type'
-                type='radio'
-              />
-              <span className='text-sm group-hover:text-primary transition-colors'>
+              <div className='relative flex items-center justify-center'>
+                <input
+                  className='peer w-3.5 h-3.5 appearance-none rounded-full border border-gray-300 checked:border-black dark:checked:border-white transition-all cursor-pointer'
+                  name='product_type'
+                  type='radio'
+                />
+                <div className='absolute w-1.5 h-1.5 rounded-full bg-black dark:bg-white opacity-0 peer-checked:opacity-100 transition-opacity'></div>
+              </div>
+              <span className='text-xs text-gray-500 dark:text-gray-400 group-hover:text-black dark:group-hover:text-white transition-colors'>
                 Featured Products
               </span>
             </label>
@@ -63,30 +62,40 @@ export default function Sidebar() {
         </div>
 
         {/* Availability */}
-        <div className='border-b border-gray-100 dark:border-gray-800 pb-4'>
-          <div className='flex items-center justify-between mb-3 cursor-pointer'>
-            <h3 className='text-sm font-medium'>Availability</h3>
-            <span className='material-icons-outlined text-base text-gray-400'>
-              expand_less
+        <div className='pb-2'>
+          <div className='flex items-center justify-between mb-5 cursor-pointer group'>
+            <h3 className='text-[10px] font-bold tracking-widest uppercase text-black dark:text-white'>
+              Availability
+            </h3>
+            <span className='material-symbols-outlined text-[16px] text-gray-400 group-hover:text-black dark:group-hover:text-white transition-colors'>
+              remove
             </span>
           </div>
-          <div className='space-y-2'>
+          <div className='space-y-3'>
             <label className='flex items-center space-x-3 cursor-pointer group'>
-              <input
-                defaultChecked
-                className='w-4 h-4 text-primary border-gray-300 focus:ring-primary appearance-none rounded-full border'
-                name='availability'
-                type='radio'
-              />
-              <span className='text-sm text-primary font-medium'>All</span>
+              <div className='relative flex items-center justify-center'>
+                <input
+                  defaultChecked
+                  className='peer w-3.5 h-3.5 appearance-none rounded-full border border-gray-300 checked:border-black dark:checked:border-white transition-all cursor-pointer'
+                  name='availability'
+                  type='radio'
+                />
+                <div className='absolute w-1.5 h-1.5 rounded-full bg-black dark:bg-white opacity-0 peer-checked:opacity-100 transition-opacity'></div>
+              </div>
+              <span className='text-xs text-black dark:text-white group-hover:opacity-70 transition-opacity'>
+                All
+              </span>
             </label>
             <label className='flex items-center space-x-3 cursor-pointer group'>
-              <input
-                className='w-4 h-4 text-primary border-gray-300 focus:ring-primary appearance-none rounded-full border'
-                name='availability'
-                type='radio'
-              />
-              <span className='text-sm group-hover:text-primary transition-colors'>
+              <div className='relative flex items-center justify-center'>
+                <input
+                  className='peer w-3.5 h-3.5 appearance-none rounded-full border border-gray-300 checked:border-black dark:checked:border-white transition-all cursor-pointer'
+                  name='availability'
+                  type='radio'
+                />
+                <div className='absolute w-1.5 h-1.5 rounded-full bg-black dark:bg-white opacity-0 peer-checked:opacity-100 transition-opacity'></div>
+              </div>
+              <span className='text-xs text-gray-500 dark:text-gray-400 group-hover:text-black dark:group-hover:text-white transition-colors'>
                 In Stock
               </span>
             </label>
@@ -94,14 +103,16 @@ export default function Sidebar() {
         </div>
 
         {/* Price */}
-        <div className='border-b border-gray-100 dark:border-gray-800 pb-4'>
-          <div className='flex items-center justify-between mb-3 cursor-pointer'>
-            <h3 className='text-sm font-medium'>Price</h3>
-            <span className='material-icons-outlined text-base text-gray-400'>
-              expand_less
+        <div className='pb-2'>
+          <div className='flex items-center justify-between mb-5 cursor-pointer group'>
+            <h3 className='text-[10px] font-bold tracking-widest uppercase text-black dark:text-white'>
+              Price
+            </h3>
+            <span className='material-symbols-outlined text-[16px] text-gray-400 group-hover:text-black dark:group-hover:text-white transition-colors'>
+              remove
             </span>
           </div>
-          <div className='space-y-2'>
+          <div className='space-y-3'>
             {[
               'Under Rp 670,000',
               'Rp 670,000 - Rp 1,300,000',
@@ -112,12 +123,15 @@ export default function Sidebar() {
                 key={idx}
                 className='flex items-center space-x-3 cursor-pointer group'
               >
-                <input
-                  className='w-4 h-4 text-primary border-gray-300 focus:ring-primary appearance-none rounded-full border'
-                  name='price'
-                  type='radio'
-                />
-                <span className='text-sm group-hover:text-primary transition-colors'>
+                <div className='relative flex items-center justify-center'>
+                  <input
+                    className='peer w-3.5 h-3.5 appearance-none rounded-full border border-gray-300 checked:border-black dark:checked:border-white transition-all cursor-pointer'
+                    name='price'
+                    type='radio'
+                  />
+                  <div className='absolute w-1.5 h-1.5 rounded-full bg-black dark:bg-white opacity-0 peer-checked:opacity-100 transition-opacity'></div>
+                </div>
+                <span className='text-xs text-gray-500 dark:text-gray-400 group-hover:text-black dark:group-hover:text-white transition-colors'>
                   {label}
                 </span>
               </label>
@@ -126,19 +140,21 @@ export default function Sidebar() {
         </div>
 
         {/* Size */}
-        <div className='pb-4'>
-          <div className='flex items-center justify-between mb-3 cursor-pointer'>
-            <h3 className='text-sm font-medium'>Size</h3>
-            <span className='material-icons-outlined text-base text-gray-400'>
-              expand_less
+        <div className='pb-2'>
+          <div className='flex items-center justify-between mb-5 cursor-pointer group'>
+            <h3 className='text-[10px] font-bold tracking-widest uppercase text-black dark:text-white'>
+              Size
+            </h3>
+            <span className='material-symbols-outlined text-[16px] text-gray-400 group-hover:text-black dark:group-hover:text-white transition-colors'>
+              remove
             </span>
           </div>
-          <div className='grid grid-cols-4 gap-2'>
+          <div className='flex flex-wrap gap-2.5'>
             {['S', 'M', 'L', 'XL', '2', '39', '40', '41', '42', '43', '44'].map(
               (size) => (
                 <button
                   key={size}
-                  className='h-9 border border-gray-200 dark:border-gray-700 text-xs font-medium rounded hover:border-primary hover:text-primary dark:hover:border-primary dark:hover:text-primary transition-colors bg-white dark:bg-gray-800'
+                  className='h-[34px] min-w-[34px] px-2 flex items-center justify-center border border-gray-200 dark:border-gray-800 text-[10px] tracking-widest font-bold rounded-sm hover:border-black hover:text-white hover:bg-black dark:hover:bg-white dark:hover:text-black transition-all bg-transparent text-gray-500 dark:text-gray-400'
                 >
                   {size}
                 </button>

@@ -2,7 +2,7 @@
 
 @theme {
   --font-sans: var(--font-inter), 'Inter', sans-serif;
-  --font-display: var(--font-inter), 'Inter', sans-serif;
+  --font-display: 'Clash Display', sans-serif;
 
   --color-primary: #10b981; /* Emerald 500 from Stitch */
   --color-background-light: #ffffff;
@@ -13,6 +13,17 @@
   --color-text-dark: #f3f4f6;
 
   --radius-DEFAULT: 4px;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+  }
 }
 
 /* Material Icons Helper */
