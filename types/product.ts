@@ -3,6 +3,10 @@ export interface Product {
   name: string;
   price: string;
   image: string;
+  images?: string[];
+  description?: string;
+  material?: string;
+  color?: string;
   badge?: string;
   badgeColor?: string;
   secondaryBadge?: string;

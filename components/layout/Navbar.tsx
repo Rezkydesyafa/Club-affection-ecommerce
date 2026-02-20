@@ -50,7 +50,7 @@ export default function Navbar() {
             <button
               className={`${isHome ? 'lg:hidden ' : ''}${isTransparent ? 'text-white' : 'text-black dark:text-white'} hover:opacity-70 transition-opacity`}
             >
-              <span className='material-symbols-outlined text-2xl'>search</span>
+              {/* <span className='material-symbols-outlined text-2xl'>search</span> */}
             </button>
 
             {/* Desktop Navigation */}

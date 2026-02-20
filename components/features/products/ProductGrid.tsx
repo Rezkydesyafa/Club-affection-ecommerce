@@ -2,7 +2,7 @@
 
 import React from 'react';
 import ProductCard from '@/components/ui/ProductCard';
-import { CATALOG_PRODUCTS } from '@/data/products';
+import { PRODUCTS } from '@/data/products';
 
 export default function ProductGrid() {
   return (
@@ -13,28 +13,18 @@ export default function ProductGrid() {
           All Products
         </h1>
         <div className='relative w-full sm:w-auto group'>
-          <select className='w-full sm:w-auto appearance-none bg-transparent border border-gray-200 dark:border-gray-800 text-xs font-bold text-gray-600 dark:text-gray-300 py-2.5 pl-4 pr-10 rounded-sm cursor-pointer outline-none focus:border-black dark:focus:border-white hover:border-black dark:hover:border-white transition-colors'>
-            <option className='text-black dark:text-black'>
-              sort : Lowest Price
-            </option>
-            <option className='text-black dark:text-black'>
-              sort : Highest Price
-            </option>
-            <option className='text-black dark:text-black'>
-              sort : Newest
-            </option>
-          </select>
-          <span className='absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none flex items-center justify-center text-gray-400 group-hover:text-black dark:group-hover:text-white transition-colors'>
-            <span className='material-symbols-outlined text-[18px]'>
+          <button className='flex items-center text-xs font-bold hover:text-gray-600 transition tracking-widest uppercase'>
+            Categories
+            <span className='material-icons-outlined ml-1 text-sm'>
               expand_more
             </span>
-          </span>
+          </button>
         </div>
       </div>
 
       {/* Grid */}
-      <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'>
-        {CATALOG_PRODUCTS.map((product) => (
+      <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6'>
+        {PRODUCTS.map((product) => (
           <ProductCard key={product.id} product={product} variant='catalog' />
         ))}
       </div>

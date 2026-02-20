@@ -2,7 +2,7 @@
 
 import React from 'react';
 import ProductCard from '@/components/ui/ProductCard';
-import { HOME_PRODUCTS } from '@/data/products';
+import { PRODUCTS } from '@/data/products';
 
 export default function FeaturedProducts() {
   return (
@@ -20,10 +20,12 @@ export default function FeaturedProducts() {
       </div>
 
       {/* Grid */}
-      <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 gap-y-12'>
-        {HOME_PRODUCTS.map((product) => (
-          <ProductCard key={product.id} product={product} variant='home' />
-        ))}
+      <div className='relative w-full max-w-7xl mx-auto'>
+        <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 lg:gap-4'>
+          {PRODUCTS.slice(0, 8).map((product) => (
+            <ProductCard key={product.id} product={product} variant='home' />
+          ))}
+        </div>
       </div>
     </div>
   );
