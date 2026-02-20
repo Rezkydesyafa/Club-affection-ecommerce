@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hecate Official Homepage Clone</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#000000",
+                        "background-light": "#FFFFFF",
+                        "background-dark": "#121212",
+                        "card-light": "#F9F9F9",
+                        "card-dark": "#1E1E1E",
+                        "text-light": "#111111",
+                        "text-dark": "#E5E5E5",
+                        "accent-green": "#28a745",
+                    },
+                    fontFamily: {
+                        sans: ["Inter", "sans-serif"],
+                        display: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0px", // Sharp aesthetic from screenshot
+                    },
+                },
+            },
+        };
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            font-size: 20px;
+        }::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 3px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background-color: #475569;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark font-sans antialiased flex flex-col min-h-screen">
+<div class="bg-black text-white text-xs py-2 text-center font-medium w-full z-50">
+        Hecate Official Website
+    </div>
+<div class="flex flex-1 relative">
+<aside class="w-64 hidden lg:flex flex-col fixed h-screen pt-4 pb-8 pl-8 pr-4 bg-background-light dark:bg-background-dark z-40 border-r border-gray-100 dark:border-gray-800 top-[32px]">
+<div class="mb-8">
+<button class="focus:outline-none">
+<span class="material-symbols-outlined text-2xl">search</span>
+</button>
+</div>
+<nav class="flex flex-col gap-4 text-sm font-medium">
+<a class="hover:underline" href="#">Product</a>
+<div class="group">
+<button class="flex items-center justify-between w-full hover:underline">
+<span>MEN</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+</div>
+</nav>
+</aside>
+<main class="flex-1 lg:ml-64 w-full">
+<header class="sticky top-0 z-30 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-sm flex justify-between items-center px-4 py-3 lg:absolute lg:top-0 lg:left-0 lg:right-0 lg:bg-transparent lg:dark:bg-transparent lg:px-8 lg:pt-4">
+<button class="lg:hidden text-text-light dark:text-text-dark">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="flex items-center gap-4 ml-auto text-xs font-medium lg:text-white mix-blend-difference">
+<div class="flex items-center gap-1 cursor-pointer">
+<img alt="Indonesia Flag" class="w-5 h-3.5 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMgCqGUxU_mNSEa-d7X2skFJDegbXe2t2_cUROlpo4zPTx6cFSeWcyp6spLBK3n0alEjuGU4DWeTHItcYupuzgcj_nnQ_OcXSKVGyStWO-xBssMwLYnomw-QCkqEOu1XfwGptX4ZE3rIiD8fzBvxVXdBcON14De0iKxdVepGDh7eZn2_yH-Z7iroYXHcgoms4TV5x7FMwOWotHbAK4Yq1lF85i7pOhQuhFVHH7u4wVLOVXusaTPR2xSrPxWkXJGJQy-kPASvYtA4aN"/>
+<span>IDR</span>
+</div>
+<button class="hidden lg:block">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button>
+<span class="material-symbols-outlined">person</span>
+</button>
+<button class="relative">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="absolute -top-1 -right-1 bg-green-500 text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full">2</span>
+</button>
+</div>
+</header>
+<div class="relative w-full h-[600px] lg:h-[90vh]">
+<img alt="Two models on rooftop showcasing streetwear" class="w-full h-full object-cover object-top" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTDivK_v6vLMoIgMS6cjThwlQY-hz9tWah2mr1H-Qp-r9iViS-Fa0xnPeMupiEJMXF4GyjIYG2NJ9Mfknub4WhMlgfieFpoAH2PjnWdDfishEo-bQpZVX6kJ4rhPfEOLWEzrqBSs8-JmMYMD8HpJoyQYBC_T39YSVBTx9ZTf7ZW29CE7f-zhMYNyprhJ4vuTG6ybWEyBLDXU-a2trvvoKWaYj8g9P2mWbK2Rri030NBzd2P-YipLtCMtVFkm6uForc3luzzfZBTba9"/>
+<div class="absolute inset-0 bg-black/10"></div>
+</div>
+<div class="px-4 py-8 lg:px-12 max-w-[1600px] mx-auto">
+<div class="flex justify-end mb-8">
+<div class="relative group">
+<button class="flex items-center gap-2 text-sm font-medium border border-gray-200 dark:border-gray-700 px-4 py-2 bg-white dark:bg-card-dark rounded-sm">
+                            sort by : Featured
+                            <span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 gap-y-12">
+<div class="group flex flex-col">
+<div class="relative aspect-square bg-card-light dark:bg-card-dark overflow-hidden border border-gray-100 dark:border-gray-800">
+<span class="absolute top-2 left-2 z-10 bg-blue-600 text-white text-[10px] font-bold px-1 py-0.5 uppercase tracking-wider">Free</span>
+<img alt="White tank top" class="w-full h-full object-contain p-8 hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsLYrYiU0exfV6yyU_KYsSPgtklYQfaPu6F90-LqJcpdf0d5Pof0U95mkeUwzayDXHCdWTKY8otjfOEdQwwNXHcmfuMrlYSuSSlsJKwJLIzYdQJw0LpZ6-mtUGQIPS21ojHkZIpdATYnSJcGrjEG-cArhp0YZiBHQwmw02pWvmtt1SB7BBCkYfpXZPHDzSxHAyzICullXn-EtuLhePw_n1WFOLHMsmoujWwGvMg88HHRCh_IaZPpoZzuGvCQPC2b9-5mcbbMv8nuaS"/>
+</div>
+<div class="mt-4 text-center">
+<h3 class="text-xs font-bold uppercase tracking-wide">Hecate - HCT Tanktop | White</h3>
+<p class="text-sm mt-1 text-gray-600 dark:text-gray-400">Rp 200,000</p>
+</div>
+</div>
+<div class="group flex flex-col">
+<div class="relative aspect-square bg-card-light dark:bg-card-dark overflow-hidden border border-gray-100 dark:border-gray-800">
+<span class="absolute top-2 left-2 z-10 bg-blue-600 text-white text-[10px] font-bold px-1 py-0.5 uppercase tracking-wider">Free</span>
+<img alt="Black tank top" class="w-full h-full object-contain p-8 hover:scale-105 transition-transform duration-500 mix-blend-multiply dark:mix-blend-normal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgneEW0YfK0fmuTFJNdwz0h6auUfSk9x7s8xwhnW-ZUkyK0bc5mNOZfF8dk65kV63WLlIvwV4ZNNmE4keohN3Q0Is3ciO7JaJGwNCzcsrlhvIqK3mdKfrcrW7kyhctR52R3z_8QjT9Y7fw-C-xelguJ1OJJHyyyom3og4XpV5aA6ujKkzscAucLnDMBzaksidlXBaP68awkmDav6ntFACRT6hXu1-IM-wkBlOEhZVspokWXUS2tKrzWbe2wDuXGakpnUyFcvX2hBw4"/>
+</div>
+<div class="mt-4 text-center">
+<h3 class="text-xs font-bold uppercase tracking-wide">Hecate - HCT Tanktop | Black</h3>
+<p class="text-sm mt-1 text-gray-600 dark:text-gray-400">Rp 200,000</p>
+</div>
+</div>
+<div class="group flex flex-col">
+<div class="relative aspect-square bg-card-light dark:bg-card-dark overflow-hidden border border-gray-100 dark:border-gray-800">
+<span class="absolute top-2 left-2 z-10 bg-blue-600 text-white text-[10px] font-bold px-1 py-0.5 uppercase tracking-wider">Free</span>
+<img alt="Black shorts" class="w-full h-full object-contain p-8 hover:scale-105 transition-transform duration-500 mix-blend-multiply dark:mix-blend-normal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaUNO-LiM41bpKoTgy7mMKjnXSKAYQUgU6O9ni0MIRhxk2QFXD0nyUpJUy6Qe4zcSb6lw7u991A7rK3yWivdd-zN7HHD4kfAY0zDogN4z3B_aZB34QfDeGCdyL85QXpfQ-5C9-rhvPBj1GW85p2XHzlvw_BnxBjw_TooA9ao2YPe6NtUfuRq7WUrmnX6hlSvgkAjeR3RzFurb0Xu5YeHvCFI2FDYdbKXLGMpuz6FGs_1xAeu1yPnNqtMMWAongLlfUWhVNyrLapfRs"/>
+</div>
+<div class="mt-4 text-center">
+<h3 class="text-xs font-bold uppercase tracking-wide">Hecate - Void Short Pants</h3>
+<p class="text-sm mt-1 text-gray-600 dark:text-gray-400">Rp 450,000</p>
+</div>
+</div>
+<div class="group flex flex-col">
+<div class="relative aspect-square bg-card-light dark:bg-card-dark overflow-hidden border border-gray-100 dark:border-gray-800">
+<span class="absolute top-2 left-2 z-10 bg-blue-600 text-white text-[10px] font-bold px-1 py-0.5 uppercase tracking-wider">Free</span>
+<img alt="Black t-shirt with graphic" class="w-full h-full object-contain p-8 hover:scale-105 transition-transform duration-500 mix-blend-multiply dark:mix-blend-normal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAW5HSL-wmLAG2v5ilysFbJKKIapIhTqyV_Td_fVa3nu3ROSt5SMs5AV3vuMztm00CQwiDfMDUcc6iTI0_0ZfTu_Sn9CHYOCuGcmkHt-z_fYMwf-U3jWRVSGCm_BWFgGsSbLTOMuA9fBw3NQS3dOAQu-ydaKROBRU4c7F-6NelXBXWlchsG7vGzC5B1KrQc3odulywq0JPaw8WC2-x_DbPyPaGkvztoAr07awba_nffQBqZCR-fuqKv4mrQFjT59yOqLVaBFh0XtowJ"/>
+</div>
+<div class="mt-4 text-center">
+<h3 class="text-xs font-bold uppercase tracking-wide">Hecate - Charms Tee</h3>
+<p class="text-sm mt-1 text-gray-600 dark:text-gray-400">Rp 295,000</p>
+</div>
+</div>
+<div class="group flex flex-col">
+<div class="relative aspect-square bg-card-light dark:bg-card-dark overflow-hidden border border-gray-100 dark:border-gray-800">
+<span class="absolute top-2 left-2 z-10 bg-gray-500 text-white text-[10px] font-bold px-1 py-0.5 uppercase tracking-wider">Low Stock</span>
+<img alt="Black zip hoodie" class="w-full h-full object-contain p-8 hover:scale-105 transition-transform duration-500 mix-blend-multiply dark:mix-blend-normal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWQ-n5OhMjIZ_CBPnB-eqRds9fvZaF5O_lnqLicW6IoshWQPm94nsJBhbImgRASjrY2j0pVsdWwY3l9db6mO9l_ibRSIn6ISsn302z0TgBYiYRkzKew_knOH4KnjWLlSV8jnRcDHvyN9z9X8qy3uf6e7KnxsI-oDamwn18_CJb8pHDNYLEXBfavD4lGRWJhFZjh2gtKdejOlcsF-UL3RZ9xOITuIRmALBmYm_OBmCmvRi5n-TdM-wMPyl_HtI_bTg8269bpvskoks-"/>
+</div>
+<div class="mt-4 text-center">
+<h3 class="text-xs font-bold uppercase tracking-wide">Hecate - Veil Ziphood Fitted</h3>
+<p class="text-sm mt-1 text-gray-600 dark:text-gray-400">Rp 645,000</p>
+</div>
+</div>
+<div class="group flex flex-col">
+<div class="relative aspect-square bg-card-light dark:bg-card-dark overflow-hidden border border-gray-100 dark:border-gray-800">
+<span class="absolute top-2 left-2 z-10 bg-blue-600 text-white text-[10px] font-bold px-1 py-0.5 uppercase tracking-wider">Free</span>
+<img alt="Camo boots" class="w-full h-full object-contain p-8 hover:scale-105 transition-transform duration-500 mix-blend-multiply dark:mix-blend-normal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlDB2-ZvyWTA8MySRRRnD7peK47K7LUMPGYBPA2FdFKLzdnWQjcGk22lhmhbT4C2o2tJSoH0oCZ8utufQN_j7xR9_a1De0SoubPS1pyK0bWl5aQ16w77_Zqoqq3FsoOlera1q49O8UpK7yhGvj6J0xsVkDSjWivVVMQhA-FXNO9BIY7ZjnwSnGLcN6LlhaON3k0EuVMZCbhzM227HYpR_ifB8yCl5300i962fiZ6SVHySWY2CI-Rao0MQU1OkDUKIAtDcimUAyCqkw"/>
+</div>
+<div class="mt-4 text-center">
+<h3 class="text-xs font-bold uppercase tracking-wide">Hecate - Vorge Camo Boots</h3>
+<p class="text-sm mt-1 text-gray-600 dark:text-gray-400">Rp 1,499,000</p>
+</div>
+</div>
+<div class="group flex flex-col">
+<div class="relative aspect-square bg-card-light dark:bg-card-dark overflow-hidden border border-gray-100 dark:border-gray-800">
+<span class="absolute top-2 left-2 z-10 bg-black text-white text-[10px] font-bold px-1 py-0.5 uppercase tracking-wider">Sold Out</span>
+<img alt="White camo jacket" class="w-full h-full object-contain p-8 hover:scale-105 transition-transform duration-500 mix-blend-multiply dark:mix-blend-normal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6IOQeYSe-5SvqXZzkT7_j1r-Q3kwYTBCInGkMDSbytJJERjx37kwcJ1mnVITYgkeKijqsZp1imVp_dR55t-TJ8nL2vqAzA-If6CGJF-n-ix6hGHQf2HMNfWCgRrkKhbvGFX37UNTH4vonobiLwcPr70s_Tst89Mx-l3z24D_OLhNGIwo6vnBT1e2aAFcxjyCjuAZ92m-tH6o6q_beUFjQ8bK2VnrxIfNRCxp8q0F30tJ_1kjqGvw7sRUwSOmKIBuD7rVxN23rABSm"/>
+</div>
+<div class="mt-4 text-center">
+<h3 class="text-xs font-bold uppercase tracking-wide">Hecate - Rueger Splash Jacket</h3>
+<p class="text-sm mt-1 text-gray-600 dark:text-gray-400">Rp 950,000</p>
+</div>
+</div>
+<div class="group flex flex-col">
+<div class="relative aspect-square bg-card-light dark:bg-card-dark overflow-hidden border border-gray-100 dark:border-gray-800">
+<span class="absolute top-2 left-2 z-10 bg-black text-white text-[10px] font-bold px-1 py-0.5 uppercase tracking-wider">Sold Out</span>
+<img alt="White graphic tee" class="w-full h-full object-contain p-8 hover:scale-105 transition-transform duration-500 mix-blend-multiply dark:mix-blend-normal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwV3Hd7S45xhUUjgq_o0iAqeHP5vPXDmtjF6uSlmEtcqwvk87GRwIA8iq6rxT9wtUqRxJawzQIJfusbbQWUiBjUL6xEqMgSvtiZeRMkidyt-vntAjzbM98cxb8CPEkZVtRlxN0_XhIu_HM4gAoM3EcPxL4NKXvuNlBHl0cmp_S9XdEepalQ8A6Y6jweXhLy_6l5Nq3vANVTUmS95Vs_5PpUYgl-VZgR_jHC3xNEVa7YfYZ_rD7BWwiwLn2o2qpOIznprkryctGqFur"/>
+</div>
+<div class="mt-4 text-center">
+<h3 class="text-xs font-bold uppercase tracking-wide">Hecate - Siren Tee</h3>
+<p class="text-sm mt-1 text-gray-600 dark:text-gray-400">Rp 300,000</p>
+</div>
+</div>
+<div class="group flex flex-col">
+<div class="relative aspect-square bg-card-light dark:bg-card-dark overflow-hidden border border-gray-100 dark:border-gray-800">
+<span class="absolute top-2 left-2 z-10 bg-black text-white text-[10px] font-bold px-1 py-0.5 uppercase tracking-wider">Sold Out</span>
+<img alt="Grey t-shirt" class="w-full h-full object-contain p-8 hover:scale-105 transition-transform duration-500 mix-blend-multiply dark:mix-blend-normal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCQ_CH2lGfwsxpcbsxr8hO4BEgCPEGtKd060P3z_OAQ-0qO-lDzxlbOxqYJ5Mb-Iyi-0nyzRoang54X97pParCjrscXnM4bNBMlcdRTBdVrzQyrFVGkKeOJQSDch0L0cvXvFZTscmK_XPHj_kAbljbicr7VHO4YsDNMCd2ZG1BvTOGvm0RlqFHAdilfEq5-_2ABdfvpu_5P7Yuc69VB7wU6eEqf0Jd56cv3ziIwdHX84uxATDNkc_Q0LXvVLl4i5qMZ3dK6sLz0hNd"/>
+</div>
+<div class="mt-4 px-4 w-full">
+<button class="w-full bg-[#1da046] hover:bg-green-700 text-white font-medium text-sm py-2 rounded-sm transition-colors">
+                                Notify Me
+                            </button>
+</div>
+<div class="mt-4 text-center">
+<h3 class="text-xs font-bold uppercase tracking-wide">Hecate - Scar Tee Wash</h3>
+<p class="text-sm mt-1 text-gray-600 dark:text-gray-400">Rp 345,000</p>
+</div>
+</div>
+<div class="group flex flex-col">
+<div class="relative aspect-square bg-card-light dark:bg-card-dark overflow-hidden border border-gray-100 dark:border-gray-800">
+<span class="absolute top-2 left-2 z-10 bg-black text-white text-[10px] font-bold px-1 py-0.5 uppercase tracking-wider">Sold Out</span>
+<img alt="White wide pants" class="w-full h-full object-contain p-8 hover:scale-105 transition-transform duration-500 mix-blend-multiply dark:mix-blend-normal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyU3V072185fi4SQaxM5js-X2EY56_FSoE5hyK5cfyNYaUwmg-x0FsTq0K3OV81QLKdCu4gT8p4c9dVS1XzkEnahjuLQRpeEWI3z2WDcnP9lO9293P4NTZ_Y3ohsdzBuQ-8SzDnfHnKg4nPvwS6R3KElGqxzUosClrPGnJqLdY_WJn4T8YsCZVW_ZwgwezlUrq9pN643qW87gD3Jnl39MuWGBqPizmwYwME6323wuMhkdxiXtImcZi28AkhwZwMMW9Ea32UtZlnfTL"/>
+</div>
+<div class="mt-4 text-center">
+<h3 class="text-xs font-bold uppercase tracking-wide">Hecate - Athletic, 3 Waist Spants</h3>
+<p class="text-sm mt-1 text-gray-600 dark:text-gray-400">Rp 535,000</p>
+</div>
+</div>
+<div class="group flex flex-col">
+<div class="relative aspect-square bg-card-light dark:bg-card-dark overflow-hidden border border-gray-100 dark:border-gray-800">
+<span class="absolute top-2 left-2 z-10 bg-black text-white text-[10px] font-bold px-1 py-0.5 uppercase tracking-wider">Sold Out</span>
+<img alt="Camo hoodie" class="w-full h-full object-contain p-8 hover:scale-105 transition-transform duration-500 mix-blend-multiply dark:mix-blend-normal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTcyjCmtMTvSMnbhq1QGIyE-TjKpAgIiLA2V_tVKAxDMvd22sJJQJgegaANZnM6B2pRXu16nipM6LVqRia4CF4ccH1IGrhfermmgcTlfWm0ciC7YaMLlwt9s8Z5Wo2i7d0DetWTOssPmq008hKD6C3H6cyuD5Ao_oW-iWvTDLc1FkQYnKjEG0IE95fcHPG5ImUJVNP0ZVe5mOCHAJhw5ng-3jwg3P3faybIJjdIRk5yV393KtiDhYs1Zn1vQeZ-3QzBbzOQSK2fR9e"/>
+</div>
+<div class="mt-4 text-center">
+<h3 class="text-xs font-bold uppercase tracking-wide">Hecate - Eternal Camo Hood</h3>
+<p class="text-sm mt-1 text-gray-600 dark:text-gray-400">Rp 595,000</p>
+</div>
+</div>
+<div class="group flex flex-col">
+<div class="relative aspect-square bg-card-light dark:bg-card-dark overflow-hidden border border-gray-100 dark:border-gray-800">
+<span class="absolute top-2 left-2 z-10 bg-black text-white text-[10px] font-bold px-1 py-0.5 uppercase tracking-wider">Sold Out</span>
+<img alt="White hoodie" class="w-full h-full object-contain p-8 hover:scale-105 transition-transform duration-500 mix-blend-multiply dark:mix-blend-normal filter brightness-125" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsoGzndCjOBD-T76MUCcUrpDJlItpCzI5PSw3S-2hLMt7SBpW98uITYc915I5bfxP36YpyEQc9VdtJGHF3xB_qUoNRHmbWe-qXm7pDtPePTVZVYqktJxGUBRJ3okWO8IKhBv706ULXYBIMBAleXneQD2TbqByj9LG5voAU7Z0gxO3wFapZK31gavKY5gXq5mXlaqh2CT2wXDYFTAyNzGF4YnI0wLLZ_Sd8SByzsK75ZM1KNvmuyjyX2BByhNkqv0tjefeEM75_lCfq"/>
+</div>
+<div class="mt-4 text-center">
+<h3 class="text-xs font-bold uppercase tracking-wide">Hecate - Athletic Double Hood</h3>
+<p class="text-sm mt-1 text-gray-600 dark:text-gray-400">Rp 730,000</p>
+</div>
+</div>
+</div>
+</div>
+<footer class="mt-20 border-t border-gray-100 dark:border-gray-800 pt-12 pb-6">
+<div class="flex justify-center gap-16 mb-8">
+<div class="flex flex-col items-center gap-2 cursor-pointer group">
+<span class="material-symbols-outlined text-gray-600 dark:text-gray-400 group-hover:text-black dark:group-hover:text-white">description</span>
+<span class="text-xs font-medium text-gray-600 dark:text-gray-400 group-hover:text-black dark:group-hover:text-white">About Us</span>
+</div>
+<div class="flex flex-col items-center gap-2 cursor-pointer group">
+<span class="material-symbols-outlined text-gray-600 dark:text-gray-400 group-hover:text-black dark:group-hover:text-white">storefront</span>
+<span class="text-xs font-medium text-gray-600 dark:text-gray-400 group-hover:text-black dark:group-hover:text-white">All Products</span>
+</div>
+</div>
+<div class="px-4 lg:px-12 max-w-[1600px] mx-auto mt-8">
+<div class="relative">
+<input class="w-full border border-gray-100 dark:border-gray-700 bg-white dark:bg-card-dark py-3 px-4 text-sm focus:outline-none focus:border-gray-300 dark:focus:border-gray-500 rounded-sm" placeholder="Search our products" type="text"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400">
+<span class="material-symbols-outlined">search</span>
+</button>
+</div>
+</div>
+<div class="text-center text-[10px] text-gray-400 mt-8">
+                    © 2024 Hecate Official.
+                </div>
+</footer>
+</main>
+</div>
+
+</body></html>

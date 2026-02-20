@@ -1,0 +1,9 @@
+.swiper-pagination-bullet {
+  background: white;
+  opacity: 0.5;
+}
+
+.swiper-pagination-bullet-active {
+  background: black !important;
+  opacity: 1;
+}
