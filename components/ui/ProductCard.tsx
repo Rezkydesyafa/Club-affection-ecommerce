@@ -16,7 +16,7 @@ export default function ProductCard({
   return (
     <div
       className={`group flex flex-col bg-white dark:bg-gray-900 rounded-sm overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-100 dark:border-gray-800 ${
-        variant === 'home' && !product.soldOut ? 'cursor-pointer' : ''
+        !product.soldOut ? 'cursor-pointer' : ''
       } ${product.soldOut ? 'opacity-75 pointer-events-none' : ''}`}
     >
       {/* Image Container */}
@@ -33,11 +33,21 @@ export default function ProductCard({
         {/* Primary Badge (Hide if Sold Out) */}
         {!product.soldOut && product.badge && (
           <div className='absolute bottom-4 left-4 z-10'>
-            <span
-              className={`${product.badge === 'Free' ? 'bg-[#1d4ed8] text-[#facc15]' : product.badgeColor || 'bg-black text-white'} text-[10px] font-extrabold px-2 py-1 uppercase tracking-widest italic`}
-            >
-              {product.badge}
-            </span>
+            {product.badge === 'Free' || product.badge === 'FREE SHIPPING' ? (
+              <Image
+                src='/freeshiping.svg'
+                alt='Free Shipping'
+                width={90}
+                height={42}
+                className='w-[55px] h-auto object-contain drop-shadow-sm'
+              />
+            ) : (
+              <span
+                className={`${product.badgeColor || 'bg-black text-white'} text-[10px] font-extrabold px-2 py-1 uppercase tracking-widest italic`}
+              >
+                {product.badge}
+              </span>
+            )}
           </div>
         )}
 
@@ -53,14 +63,13 @@ export default function ProductCard({
         </div>
 
         {/* Slide-Up Buy Button Overlay (Hide if Sold Out) */}
-        {!product.soldOut &&
-          (product.action === 'Buy' || variant === 'home') && (
-            <div className='absolute bottom-0 left-0 right-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300 z-20'>
-              <button className='bg-[#1da046] hover:bg-green-700 text-white w-full font-bold text-xs py-4 uppercase tracking-widest transition-colors shadow-md'>
-                {product.action || 'Buy'}
-              </button>
-            </div>
-          )}
+        {!product.soldOut && (
+          <div className='absolute bottom-0 left-0 right-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300 z-20'>
+            <button className='bg-[#1da046] hover:bg-green-700 text-white w-full font-bold text-xs py-4 uppercase tracking-widest transition-colors shadow-md'>
+              {product.action || 'Buy'}
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Product Info */}

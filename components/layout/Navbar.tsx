@@ -25,7 +25,9 @@ export default function Navbar() {
     <>
       {/* Fixed Top Bar */}
       <div className='fixed top-0 left-0 right-0 h-[48px] bg-black text-white flex items-center justify-center text-sm font-medium tracking-wide z-50'>
-        Club Affection Official
+        <Link href='/' className='hover:opacity-75 transition-opacity'>
+          Club Affection Official
+        </Link>
       </div>
 
       {/* Main Navbar */}
