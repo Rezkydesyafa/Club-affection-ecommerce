@@ -193,9 +193,12 @@ export default function CartPage() {
                 Rp {subtotal.toLocaleString('id-ID')}
               </span>
             </div>
-            <button className='w-full sm:w-[200px] bg-[#1a9b55] hover:bg-[#158045] text-white font-medium py-3 px-6 rounded-lg transition-colors text-[14px] tracking-wide'>
+            <Link 
+              href="/checkout"
+              className='flex items-center justify-center w-full sm:w-[200px] bg-[#1a9b55] hover:bg-[#158045] text-white font-medium py-3 px-6 rounded-lg transition-colors text-[14px] tracking-wide'
+            >
               Checkout
-            </button>
+            </Link>
           </div>
         </div>
       )}
