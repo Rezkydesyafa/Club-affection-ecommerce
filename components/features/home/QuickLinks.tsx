@@ -1,9 +1,11 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
+import SearchDrawer from '@/components/features/search/SearchDrawer';
 
 export default function HomeSearchSection() {
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   return (
     <div className='w-full max-w-[1600px] mx-auto px-4 lg:px-12 py-16 mb-12'>
       {/* Icon Links */}
@@ -37,12 +39,22 @@ export default function HomeSearchSection() {
         <input
           type='text'
           placeholder='Search our products'
-          className='w-full h-14 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg px-6 pr-14 text-sm focus:outline-none focus:border-gray-400 transition-colors shadow-sm'
+          readOnly
+          onClick={() => setIsSearchOpen(true)}
+          className='w-full h-14 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-lg px-6 pr-14 text-sm focus:outline-none focus:border-gray-400 transition-colors shadow-sm cursor-text'
         />
-        <button className='absolute right-4 top-1/2 -translate-y-1/2 text-black dark:text-white hover:opacity-70 transition-opacity'>
+        <button
+          onClick={() => setIsSearchOpen(true)}
+          className='absolute right-4 top-1/2 -translate-y-1/2 text-black dark:text-white hover:opacity-70 transition-opacity'
+        >
           <span className='material-symbols-outlined text-2xl'>search</span>
         </button>
       </div>
+
+      <SearchDrawer
+        isOpen={isSearchOpen}
+        onClose={() => setIsSearchOpen(false)}
+      />
     </div>
   );
 }

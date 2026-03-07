@@ -27,7 +27,7 @@ export default function ProductCard({
       } ${product.soldOut ? 'opacity-75 pointer-events-none' : ''}`}
     >
       {/* Image Container */}
-      <div className='relative aspect-4/5 w-full bg-white dark:bg-gray-900 flex items-center justify-center overflow-hidden'>
+      <div className='relative aspect-3/4 w-full bg-white dark:bg-gray-900 flex items-center justify-center overflow-hidden'>
         {/* Sold Out Badge */}
         {product.soldOut && (
           <div className='absolute top-4 left-4 z-20'>

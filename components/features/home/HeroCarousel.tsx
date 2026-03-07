@@ -13,30 +13,30 @@ import 'swiper/css/navigation';
 const SLIDES = [
   {
     id: 1,
-    image: '/hero/1768838596854-NAN00041_resized2048-jpeg.webp',
+    image: '/hero/clubaffaction_1.jpeg',
     alt: 'Urban Streetwear Collection',
     title: 'NEW ARRIVALS',
     subtitle: 'Discover the latest in gothic streetwear.',
   },
   {
     id: 2,
-    image: '/hero/1768838598756-NAN00029_resized2048-jpeg.webp',
-    alt: 'Summer Collection 2024',
-    title: 'SUMMER 2024',
-    subtitle: 'Bold styles for the heat.',
-  },
-  {
-    id: 3,
-    image: '/hero/1768838603954-NAN00114_resized2048-jpeg.webp',
+    image: '/hero/clubaffaction_2.jpeg',
     alt: 'Exclusive Drops',
     title: 'EXCLUSIVE DROPS',
     subtitle: 'Limited edition pieces available now.',
+  },
+  {
+    id: 3,
+    image: '/hero/clubaffaction_3.jpeg',
+    alt: 'NEW RILISE',
+    title: 'NEW RILISE',
+    subtitle: 'Batch 1 Limited edition.',
   },
 ];
 
 export default function HomeHero() {
   return (
-    <div className='relative w-full h-[calc(100vh-48px)] group overflow-hidden bg-black'>
+    <div className='relative w-full group overflow-hidden bg-black'>
       <Swiper
         modules={[Autoplay, Pagination, Navigation]}
         spaceBetween={0}
@@ -60,14 +60,14 @@ export default function HomeHero() {
           nextEl: '.swiper-button-next-custom',
           prevEl: '.swiper-button-prev-custom',
         }}
-        className='w-full h-full'
+        className='w-full'
       >
         {SLIDES.map((slide) => (
-          <SwiperSlide key={slide.id} className='relative w-full h-full'>
-            <div className='relative w-full h-full'>
+          <SwiperSlide key={slide.id} className='relative w-full'>
+            <div className='relative w-full aspect-3/4'>
               <Image
                 alt={slide.alt}
-                className='w-full h-full object-cover object-top transition-transform duration-[10s] hover:scale-105'
+                className='w-full h-full object-cover object-center transition-transform duration-[10s] hover:scale-105'
                 src={slide.image}
                 fill
                 priority={slide.id === 1}

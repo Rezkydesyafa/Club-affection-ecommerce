@@ -26,7 +26,7 @@ export default function AuthModal({
 
   return (
     <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4'>
-      <div className='bg-white dark:bg-[#1a1a1a] p-6 rounded-[20px] shadow-2xl max-w-[400px] w-full relative animate-in fade-in zoom-in duration-200'>
+      <div className='bg-white dark:bg-[#1a1a1a] p-5 sm:p-6 rounded-[20px] shadow-2xl w-[92%] max-w-[340px] sm:max-w-[400px] relative animate-in fade-in zoom-in duration-200'>
         {/* Header & Close Button */}
         <div className='flex justify-between items-center mb-5'>
           <h3 className='text-xl font-bold tracking-tight text-black dark:text-white'>
