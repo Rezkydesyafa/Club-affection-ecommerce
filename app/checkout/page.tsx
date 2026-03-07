@@ -87,6 +87,7 @@ type ModalType =
   | 'voucher'
   | 'address'
   | 'addAddress'
+  | 'message'
   | null;
 
 type Address = {
@@ -124,6 +125,16 @@ export default function CheckoutPage() {
 
   // Voucher state
   const [voucherCode, setVoucherCode] = useState('');
+
+  // Delivery message state
+  const [deliveryMessage, setDeliveryMessage] = useState('');
+  const [draftMessage, setDraftMessage] = useState('');
+
+  // Dropship state
+  const [isDropship, setIsDropship] = useState(false);
+  const [dropshipperName, setDropshipperName] = useState('');
+  const [dropshipperPhone, setDropshipperPhone] = useState('');
+  const [isOthersShipmentOpen, setIsOthersShipmentOpen] = useState(false);
 
   // Address state
   const [addresses, setAddresses] = useState<Address[]>([
@@ -683,15 +694,15 @@ export default function CheckoutPage() {
       {/* ───── SHIPMENT MODAL ───── */}
       {activeModal === 'shipment' && (
         <div className='fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4'>
-          <div className='bg-white w-full max-w-[540px] rounded-2xl shadow-2xl overflow-hidden'>
+          <div className='bg-white w-full max-w-[420px] rounded-[18px] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]'>
             {/* Header */}
-            <div className='flex items-center px-6 pt-6 pb-4 border-b border-gray-100'>
+            <div className='flex items-center px-5 pt-5 pb-3 border-b border-gray-100 shrink-0'>
               <button
                 onClick={() => setActiveModal(null)}
-                className='text-[#1dad52] font-bold text-[13px] flex items-center gap-1 mr-4'
+                className='text-[#1dad52] font-bold text-[12px] flex items-center gap-1 mr-4 hover:opacity-70 transition-opacity'
               >
                 <svg
-                  className='w-4 h-4'
+                  className='w-[14px] h-[14px]'
                   fill='none'
                   stroke='currentColor'
                   viewBox='0 0 24 24'
@@ -703,38 +714,36 @@ export default function CheckoutPage() {
                     d='M15 19l-7-7 7-7'
                   />
                 </svg>
+                Back
               </button>
-              <h2 className='text-[16px] font-bold tracking-wide'>
+              <h2 className='text-[14px] font-bold tracking-wide'>
                 Shipment Method
               </h2>
             </div>
 
-            <div className='px-6 py-5 max-h-[60vh] overflow-y-auto'>
-              <p className='text-[12px] font-bold text-gray-700 mb-4'>
-                Recommended for you!
-              </p>
-
+            {/* Scrollable Body */}
+            <div className='px-5 py-4 overflow-y-auto no-scrollbar'>
               {shipmentOptions.map((opt) => (
                 <div
                   key={opt.id}
-                  className='mb-4 pb-4 border-b border-gray-100 last:border-0'
+                  className='mb-3 pb-3 border-b border-gray-100 last:border-0'
                 >
-                  <label className='flex items-start gap-4 cursor-pointer group'>
-                    <div className='mt-[3px]'>
+                  <label className='flex items-start gap-3 cursor-pointer group'>
+                    <div className='mt-[2px]'>
                       <div
-                        className={`w-[18px] h-[18px] rounded-full border-2 flex items-center justify-center transition-colors ${
+                        className={`w-[16px] h-[16px] rounded-full border-[1.5px] flex items-center justify-center transition-colors ${
                           selectedShipment === opt.id
                             ? 'border-[#1dad52]'
                             : 'border-gray-300'
                         }`}
                       >
                         {selectedShipment === opt.id && (
-                          <div className='w-[9px] h-[9px] rounded-full bg-[#1dad52]' />
+                          <div className='w-[8px] h-[8px] rounded-full bg-[#1dad52]' />
                         )}
                       </div>
                     </div>
                     <div
-                      className='flex flex-1 items-start justify-between gap-4'
+                      className='flex flex-1 items-start justify-between gap-3'
                       onClick={() =>
                         setSelectedShipment(opt.id as 'jne' | 'sap')
                       }
@@ -742,7 +751,7 @@ export default function CheckoutPage() {
                       <div>
                         <div className='flex items-center gap-2 mb-[2px]'>
                           <span
-                            className={`font-black italic tracking-tighter text-[15px] ${
+                            className={`font-black italic tracking-tighter text-[14px] ${
                               opt.id === 'jne'
                                 ? 'text-[#003180]'
                                 : 'text-orange-500'
@@ -750,28 +759,28 @@ export default function CheckoutPage() {
                           >
                             {opt.logo}
                           </span>
-                          <span className='text-[13px] font-bold'>
+                          <span className='text-[12px] font-bold'>
                             {opt.name}
                           </span>
                         </div>
-                        <p className='text-[11px] text-gray-500 font-medium mb-2'>
+                        <p className='text-[10px] text-gray-500 font-medium mb-1.5'>
                           {opt.service}
                         </p>
-                        <span className='text-[10px] font-bold bg-gray-100 text-gray-700 px-2 py-[3px] rounded-sm'>
+                        <span className='text-[9px] font-bold bg-gray-100 text-gray-700 px-1.5 py-[2px] rounded-sm'>
                           {opt.badge}
                         </span>
                       </div>
-                      <span className='text-[12px] font-bold shrink-0'>
+                      <span className='text-[11px] font-bold shrink-0'>
                         Rp {opt.price.toLocaleString('id-ID')}
                       </span>
                     </div>
                   </label>
 
                   {opt.id === 'jne' && selectedShipment === 'jne' && (
-                    <div className='mt-3 ml-[34px] flex items-start gap-2'>
-                      <div className='w-[14px] h-[14px] bg-[#1dad52] rounded-sm flex items-center justify-center shrink-0 mt-px'>
+                    <div className='mt-2.5 ml-[28px] flex items-start gap-2'>
+                      <div className='w-[13px] h-[13px] bg-[#1dad52] rounded-sm flex items-center justify-center shrink-0 mt-[1px]'>
                         <svg
-                          className='w-[9px] h-[9px] text-white'
+                          className='w-[8px] h-[8px] text-white'
                           fill='none'
                           stroke='currentColor'
                           viewBox='0 0 24 24'
@@ -785,13 +794,13 @@ export default function CheckoutPage() {
                         </svg>
                       </div>
                       <div>
-                        <p className='text-[11px] font-bold'>
+                        <p className='text-[10px] font-bold'>
                           Shipping insurance required{' '}
                           <span className='text-[#1dad52] font-bold'>
                             +Rp 2,500
                           </span>
                         </p>
-                        <p className='text-[10px] text-gray-500 font-medium mt-[2px]'>
+                        <p className='text-[9.5px] text-gray-500 font-medium mt-[1px] leading-tight'>
                           Without insurance, loss refunds are limited to 10x
                           shipping fee.
                         </p>
@@ -801,30 +810,73 @@ export default function CheckoutPage() {
                 </div>
               ))}
 
-              {/* Others */}
-              <button className='w-full flex items-center justify-between py-4 text-left hover:text-gray-600'>
-                <span className='text-[13px] font-bold'>Others</span>
-                <svg
-                  className='w-5 h-5 text-gray-400'
-                  fill='none'
-                  stroke='currentColor'
-                  viewBox='0 0 24 24'
+              {/* Others Expandable Section */}
+              <div className='mt-2'>
+                <button
+                  onClick={() => setIsOthersShipmentOpen(!isOthersShipmentOpen)}
+                  className='w-full flex items-center justify-between py-2 text-left hover:text-gray-600 transition-colors'
                 >
-                  <path
-                    strokeLinecap='round'
-                    strokeLinejoin='round'
-                    strokeWidth={2}
-                    d='M19 9l-7 7-7-7'
-                  />
-                </svg>
-              </button>
+                  <span className='text-[12px] font-bold'>Others</span>
+                  <svg
+                    className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${isOthersShipmentOpen ? 'rotate-180' : ''}`}
+                    fill='none'
+                    stroke='currentColor'
+                    viewBox='0 0 24 24'
+                  >
+                    <path
+                      strokeLinecap='round'
+                      strokeLinejoin='round'
+                      strokeWidth={2}
+                      d='M19 9l-7 7-7-7'
+                    />
+                  </svg>
+                </button>
+                
+                {isOthersShipmentOpen && (
+                  <div className='mt-1 flex flex-col gap-3 pb-2 animate-in slide-in-from-top-2 fade-in duration-200'>
+                    {/* Simulated Other Options */}
+                    {[
+                      { id: 'sicepat', name: 'SiCepat', service: 'REG (2 - 3 days)', price: 45000 },
+                      { id: 'jnt', name: 'J&T Express', service: 'EZ (2 - 4 days)', price: 48000 },
+                      { id: 'anteraja', name: 'AnterAja', service: 'Regular (2 - 3 days)', price: 42000 },
+                    ].map(opt => (
+                      <label key={opt.id} className='flex items-start gap-3 cursor-pointer group pt-2 border-t border-gray-50'>
+                        <div className='mt-[2px]'>
+                          <div className='w-[16px] h-[16px] rounded-full border-[1.5px] flex items-center justify-center border-gray-200 bg-gray-50' />
+                        </div>
+                        <div className='flex flex-1 items-start justify-between gap-3 opacity-60'>
+                          <div>
+                            <div className='flex items-center gap-2 mb-[2px]'>
+                              <span className='text-[12px] font-bold text-gray-700'>
+                                {opt.name}
+                              </span>
+                            </div>
+                            <p className='text-[10px] text-gray-500 font-medium'>
+                              {opt.service}
+                            </p>
+                          </div>
+                          <span className='text-[11px] font-bold shrink-0 text-gray-400'>
+                            Rp {opt.price.toLocaleString('id-ID')}
+                          </span>
+                        </div>
+                      </label>
+                    ))}
+                    <p className='text-[9px] text-red-500 font-bold mt-2 text-center bg-red-50 py-1.5 rounded-md'>These couriers are currently unavailable for your selected area</p>
+                  </div>
+                )}
+              </div>
             </div>
 
             {/* Footer */}
-            <div className='px-6 pb-6 pt-3 border-t border-gray-100'>
+            <div className='px-5 pb-5 pt-3 border-t border-gray-100 shrink-0 bg-white'>
               <button
                 onClick={handleConfirmShipment}
-                className='w-full bg-[#1dad52] hover:bg-[#189645] text-white font-bold py-4 rounded-xl transition-colors text-[13px] tracking-wide'
+                className={`w-full font-bold py-3 rounded-xl transition-colors text-[12px] tracking-wide ${
+                  selectedShipment
+                    ? 'bg-[#1dad52] hover:bg-[#189645] text-white'
+                    : 'bg-green-100 text-green-300 cursor-not-allowed'
+                }`}
+                disabled={!selectedShipment}
               >
                 Confirm
               </button>
@@ -836,10 +888,10 @@ export default function CheckoutPage() {
       {/* ───── PAYMENT MODAL ───── */}
       {activeModal === 'payment' && (
         <div className='fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4'>
-          <div className='bg-white w-full max-w-[480px] rounded-2xl shadow-2xl overflow-hidden'>
+          <div className='bg-white w-full max-w-[420px] rounded-[18px] shadow-2xl overflow-hidden'>
             {/* Header */}
-            <div className='flex items-center justify-between px-6 pt-6 pb-4 border-b border-gray-100'>
-              <h2 className='text-[16px] font-bold tracking-wide'>
+            <div className='flex items-center justify-between px-5 pt-5 pb-3 border-b border-gray-100'>
+              <h2 className='text-[14px] font-bold tracking-wide'>
                 Payment Method
               </h2>
               <button
@@ -847,7 +899,7 @@ export default function CheckoutPage() {
                 className='text-gray-400 hover:text-black transition-colors'
               >
                 <svg
-                  className='w-5 h-5'
+                  className='w-[18px] h-[18px]'
                   fill='none'
                   stroke='currentColor'
                   viewBox='0 0 24 24'
@@ -862,38 +914,38 @@ export default function CheckoutPage() {
               </button>
             </div>
 
-            <div className='px-6 py-5'>
+            <div className='px-5 py-4'>
               <div className='grid grid-cols-2 gap-3'>
                 {paymentOptions.map((opt) => (
                   <button
                     key={opt.id}
                     onClick={() => setSelectedPayment(opt.id)}
-                    className={`border rounded-xl p-4 flex items-center justify-center min-h-[70px] transition-all ${
+                    className={`border rounded-xl p-3 flex items-center justify-center min-h-[60px] transition-all ${
                       selectedPayment === opt.id
                         ? 'border-[#1dad52] bg-green-50'
                         : 'border-gray-200 hover:border-gray-300'
                     }`}
                   >
                     {opt.type === 'logo-qris' && (
-                      <span className='font-black tracking-tighter text-[15px] leading-none text-gray-800'>
+                      <span className='font-black tracking-tighter text-[14px] leading-none text-gray-800'>
                         QRIS
                       </span>
                     )}
                     {opt.type === 'logo-ovo' && (
-                      <span className='font-black tracking-tighter text-[17px] text-purple-600'>
+                      <span className='font-black tracking-tighter text-[16px] text-purple-600'>
                         OVO
                       </span>
                     )}
                     {opt.type === 'logo-alfa' && (
                       <div className='text-center'>
-                        <span className='font-black text-[13px]'>
+                        <span className='font-black text-[12px]'>
                           <span className='text-red-500'>Alfa</span>
                           <span className='text-blue-600'>mart</span>
                         </span>
                       </div>
                     )}
                     {opt.type === 'text' && (
-                      <span className='text-[12px] font-bold text-gray-700 text-center leading-tight'>
+                      <span className='text-[11px] font-bold text-gray-700 text-center leading-tight'>
                         {opt.label}
                       </span>
                     )}
@@ -903,10 +955,10 @@ export default function CheckoutPage() {
             </div>
 
             {/* Footer */}
-            <div className='px-6 pb-6 pt-2 border-t border-gray-100'>
+            <div className='px-5 pb-5 pt-2 border-t border-gray-100'>
               <button
                 onClick={handleConfirmPayment}
-                className={`w-full font-bold py-4 rounded-xl transition-colors text-[13px] tracking-wide ${
+                className={`w-full font-bold py-3 rounded-xl transition-colors text-[12px] tracking-wide ${
                   selectedPayment
                     ? 'bg-[#1dad52] hover:bg-[#189645] text-white'
                     : 'bg-green-100 text-green-300 cursor-not-allowed'
@@ -922,16 +974,16 @@ export default function CheckoutPage() {
       {/* ───── VOUCHER MODAL ───── */}
       {activeModal === 'voucher' && (
         <div className='fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4'>
-          <div className='bg-white w-full max-w-[480px] rounded-2xl shadow-2xl overflow-hidden'>
+          <div className='bg-white w-full max-w-[420px] rounded-[18px] shadow-2xl overflow-hidden'>
             {/* Header */}
-            <div className='flex items-center justify-between px-6 pt-6 pb-4 border-b border-gray-100'>
-              <h2 className='text-[16px] font-bold tracking-wide'>Vouchers</h2>
+            <div className='flex items-center justify-between px-5 pt-5 pb-3 border-b border-gray-100'>
+              <h2 className='text-[14px] font-bold tracking-wide'>Vouchers</h2>
               <button
                 onClick={() => setActiveModal(null)}
                 className='text-gray-400 hover:text-black transition-colors'
               >
                 <svg
-                  className='w-5 h-5'
+                  className='w-[18px] h-[18px]'
                   fill='none'
                   stroke='currentColor'
                   viewBox='0 0 24 24'
@@ -946,18 +998,18 @@ export default function CheckoutPage() {
               </button>
             </div>
 
-            <div className='px-6 py-5'>
+            <div className='px-5 py-4'>
               {/* Voucher Input */}
-              <div className='flex gap-2 mb-8'>
+              <div className='flex gap-2 mb-6'>
                 <input
                   type='text'
                   placeholder='Voucher Code'
                   value={voucherCode}
                   onChange={(e) => setVoucherCode(e.target.value)}
-                  className='flex-1 border border-gray-200 rounded-xl px-4 py-3 text-[13px] font-medium outline-none focus:border-[#1dad52] transition-colors placeholder:text-gray-400'
+                  className='flex-1 border border-gray-200 rounded-xl px-4 py-2.5 text-[12px] font-medium outline-none focus:border-[#1dad52] transition-colors placeholder:text-gray-400'
                 />
                 <button
-                  className={`px-5 py-3 rounded-xl text-[12px] font-bold transition-colors ${
+                  className={`px-5 py-2.5 rounded-xl text-[12px] font-bold transition-colors ${
                     voucherCode.trim()
                       ? 'bg-[#1dad52] text-white hover:bg-[#189645]'
                       : 'bg-green-100 text-green-300 cursor-not-allowed'
@@ -969,16 +1021,16 @@ export default function CheckoutPage() {
               </div>
 
               {/* Empty State */}
-              <p className='text-center text-[13px] text-gray-400 font-medium leading-[1.8] px-4'>
+              <p className='text-center text-[12px] text-gray-400 font-medium leading-[1.8] px-4'>
                 It looks like you don&apos;t have any discount available right
                 now. You can apply a voucher code to redeem the discount
               </p>
             </div>
 
             {/* Footer */}
-            <div className='px-6 pb-6 pt-10 border-t border-gray-100'>
+            <div className='px-5 pb-5 pt-2 border-t border-gray-100'>
               <button
-                className='w-full bg-[#1dad52] hover:bg-[#189645] text-white font-bold py-4 rounded-xl transition-colors text-[13px] tracking-wide'
+                className='w-full bg-[#1dad52] hover:bg-[#189645] text-white font-bold py-3 rounded-xl transition-colors text-[12px] tracking-wide'
                 onClick={() => setActiveModal(null)}
               >
                 Apply
@@ -988,7 +1040,113 @@ export default function CheckoutPage() {
         </div>
       )}
 
+      {/* ───── DELIVERY MESSAGE MODAL ───── */}
+      {activeModal === 'message' && (
+        <div className='fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4'>
+          <div className='bg-white w-full max-w-[420px] rounded-[18px] shadow-2xl overflow-hidden'>
+            {/* Header */}
+            <div className='flex items-center justify-between px-5 pt-5 pb-3 border-b border-gray-100'>
+              <h2 className='text-[14px] font-bold tracking-wide'>
+                Delivery Message
+              </h2>
+              <button
+                onClick={() => setActiveModal(null)}
+                className='text-gray-400 hover:text-black transition-colors'
+              >
+                <svg
+                  className='w-[18px] h-[18px]'
+                  fill='none'
+                  stroke='currentColor'
+                  viewBox='0 0 24 24'
+                >
+                  <path
+                    strokeLinecap='round'
+                    strokeLinejoin='round'
+                    strokeWidth={2}
+                    d='M6 18L18 6M6 6l12 12'
+                  />
+                </svg>
+              </button>
+            </div>
+
+            {/* Body */}
+            <div className='px-5 py-4'>
+              <p className='text-[10px] text-gray-400 font-medium mb-3 leading-[1.6]'>
+                Leave a note for the courier or seller (e.g. gate code, delivery time preference, fragile items)
+              </p>
+
+              <div className='relative border border-gray-200 rounded-xl px-4 pt-2 pb-2 focus-within:border-[#1dad52] transition-colors'>
+                <label className='block text-[9px] text-gray-400 font-bold tracking-widest uppercase mb-1'>
+                  Message (Optional)
+                </label>
+                <textarea
+                  value={draftMessage}
+                  onChange={(e) => setDraftMessage(e.target.value)}
+                  placeholder='e.g. Please leave at the door...'
+                  rows={4}
+                  maxLength={150}
+                  className='w-full text-[12px] font-medium outline-none text-gray-800 resize-none placeholder:text-gray-300'
+                  autoFocus
+                />
+                <p className='text-right text-[9px] text-gray-400 font-medium mt-1'>
+                  {draftMessage.length} / 150
+                </p>
+              </div>
+
+              {/* Quick suggestions */}
+              <div className='mt-4'>
+                <p className='text-[9px] text-gray-400 font-bold tracking-widest uppercase mb-2'>
+                  Quick suggestions
+                </p>
+                <div className='flex flex-wrap gap-2'>
+                  {[
+                    'Leave at the door',
+                    'Handle with care',
+                    'Call before delivery',
+                    'Do not bend',
+                    'Deliver in the morning',
+                  ].map((suggestion) => (
+                    <button
+                      key={suggestion}
+                      type='button'
+                      onClick={() => setDraftMessage(suggestion)}
+                      className='text-[10px] font-medium border border-gray-200 rounded-lg px-3 py-[6px] hover:border-[#1dad52] hover:bg-green-50/50 hover:text-[#1dad52] transition-colors'
+                    >
+                      {suggestion}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Footer */}
+            <div className='px-5 pb-5 pt-3 border-t border-gray-100 flex gap-2'>
+              <button
+                onClick={() => {
+                  setDraftMessage('');
+                  setDeliveryMessage('');
+                  setActiveModal(null);
+                }}
+                className='w-[30%] border border-gray-200 text-gray-500 font-bold py-3 rounded-xl transition-colors text-[12px] tracking-wide hover:bg-gray-50'
+              >
+                Clear
+              </button>
+              <button
+                onClick={() => {
+                  setDeliveryMessage(draftMessage);
+                  setActiveModal(null);
+                }}
+                className='w-[70%] bg-[#1dad52] hover:bg-[#189645] text-white font-bold py-3 rounded-xl transition-colors text-[12px] tracking-wide'
+              >
+                Save Message
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Header */}
+
       <header className='border-b border-gray-200 py-4 px-6 md:px-10 flex items-center bg-white sticky top-0 z-30'>
         <Link
           href='/cart'
@@ -1029,32 +1187,107 @@ export default function CheckoutPage() {
                 </Link>
               </p>
 
-              <div className='border border-gray-200 rounded-sm p-[18px] mb-4'>
-                <div className='flex justify-between items-start mb-1'>
-                  <h3 className='font-bold text-[13px] tracking-wide'>
-                    {selectedAddress?.name}
-                  </h3>
-                  <button
-                    onClick={() => setActiveModal('address')}
-                    className='text-[11px] text-gray-400 font-medium underline underline-offset-4 hover:text-black tracking-wide uppercase'
-                  >
-                    Change
-                  </button>
+              {selectedAddress ? (
+                <div className='border border-gray-200 rounded-sm p-[18px] mb-4'>
+                  <div className='flex justify-between items-start mb-1'>
+                    <h3 className='font-bold text-[13px] tracking-wide'>
+                      {selectedAddress.name}
+                    </h3>
+                    <button
+                      onClick={() => setActiveModal('address')}
+                      className='text-[11px] text-gray-400 font-medium underline underline-offset-4 hover:text-black tracking-wide uppercase'
+                    >
+                      Change
+                    </button>
+                  </div>
+                  <p className='text-[12px] text-gray-400 font-medium mb-[14px]'>
+                    +{selectedAddress.phone}
+                  </p>
+                  <p className='text-[12px] text-gray-500 leading-[1.6] max-w-[90%] font-medium'>
+                    {selectedAddress.address}
+                  </p>
                 </div>
-                <p className='text-[12px] text-gray-400 font-medium mb-[14px]'>
-                  +{selectedAddress?.phone}
-                </p>
-                <p className='text-[12px] text-gray-500 leading-[1.6] max-w-[90%] font-medium'>
-                  {selectedAddress?.address}
-                </p>
-              </div>
+              ) : (
+                <button
+                  onClick={() => setActiveModal('address')}
+                  className='w-full border border-dashed border-gray-300 rounded-lg p-5 flex flex-col items-center justify-center gap-2 hover:border-[#1dad52] hover:bg-green-50/30 transition-all mb-4 min-h-[110px] group'
+                >
+                  <div className='w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center group-hover:bg-[#1dad52] group-hover:text-white transition-colors text-gray-500'>
+                    <svg className='w-4 h-4' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
+                      <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2.5} d='M12 4v16m8-8H4' />
+                    </svg>
+                  </div>
+                  <span className='text-[12px] font-bold text-gray-500 group-hover:text-[#1dad52] transition-colors'>
+                    Add your address
+                  </span>
+                </button>
+              )}
 
               <label className='flex items-center justify-between cursor-pointer group mt-6'>
                 <span className='text-[12px] font-bold tracking-wide'>
                   Make as a dropship order
                 </span>
-                <div className='w-[18px] h-[18px] border-[1.5px] border-gray-400 rounded-sm group-hover:border-black transition-colors' />
+                <div
+                  className={`w-[18px] h-[18px] border-[1.5px] rounded-sm transition-colors flex items-center justify-center ${
+                    isDropship
+                      ? 'border-[#1dad52] bg-[#1dad52]'
+                      : 'border-gray-400 group-hover:border-black'
+                  }`}
+                >
+                  {isDropship && (
+                    <svg
+                      className='w-3 h-3 text-white'
+                      fill='none'
+                      stroke='currentColor'
+                      viewBox='0 0 24 24'
+                    >
+                      <path
+                        strokeLinecap='round'
+                        strokeLinejoin='round'
+                        strokeWidth={3}
+                        d='M5 13l4 4L19 7'
+                      />
+                    </svg>
+                  )}
+                </div>
+                {/* Hidden input to handle the actual toggle */}
+                <input
+                  type='checkbox'
+                  className='hidden'
+                  checked={isDropship}
+                  onChange={(e) => setIsDropship(e.target.checked)}
+                />
               </label>
+
+              {/* Dropship Inputs */}
+              {isDropship && (
+                <div className='mt-4 flex flex-col gap-3 animate-in fade-in slide-in-from-top-2 duration-200'>
+                  <div className='border border-gray-200 rounded-xl px-4 pt-2.5 pb-2 focus-within:border-[#1dad52] transition-colors'>
+                    <label className='block text-[9px] text-gray-400 font-bold tracking-widest uppercase mb-1'>
+                      Dropshipper Name
+                    </label>
+                    <input
+                      type='text'
+                      value={dropshipperName}
+                      onChange={(e) => setDropshipperName(e.target.value)}
+                      placeholder='e.g. Club Affection Store'
+                      className='w-full text-[13px] font-medium outline-none text-gray-800 placeholder:text-gray-300'
+                    />
+                  </div>
+                  <div className='border border-gray-200 rounded-xl px-4 pt-2.5 pb-2 focus-within:border-[#1dad52] transition-colors'>
+                    <label className='block text-[9px] text-gray-400 font-bold tracking-widest uppercase mb-1'>
+                      Dropshipper Phone
+                    </label>
+                    <input
+                      type='tel'
+                      value={dropshipperPhone}
+                      onChange={(e) => setDropshipperPhone(e.target.value)}
+                      placeholder='+62...'
+                      className='w-full text-[13px] font-medium outline-none text-gray-800 placeholder:text-gray-300'
+                    />
+                  </div>
+                </div>
+              )}
             </section>
 
             {/* Shipment Method — opens modal on click */}
@@ -1201,12 +1434,25 @@ export default function CheckoutPage() {
 
               {/* Action Buttons */}
               <div className='flex flex-col gap-2 mb-8 mt-6'>
-                <button className='w-full border border-gray-100 shadow-sm rounded-md p-4 flex items-center justify-between hover:bg-gray-50 transition-colors'>
-                  <span className='text-[11px] text-gray-500 font-medium'>
-                    Leave a message for delivery (Optional)
-                  </span>
+                <button
+                  onClick={() => {
+                    setDraftMessage(deliveryMessage);
+                    setActiveModal('message');
+                  }}
+                  className='w-full border border-gray-100 shadow-sm rounded-md p-4 flex items-center justify-between hover:bg-gray-50 transition-colors'
+                >
+                  <div className='flex flex-col items-start gap-[2px]'>
+                    <span className='text-[11px] text-gray-500 font-medium'>
+                      Leave a message for delivery (Optional)
+                    </span>
+                    {deliveryMessage && (
+                      <span className='text-[11px] text-gray-800 font-semibold truncate max-w-[220px]'>
+                        &ldquo;{deliveryMessage}&rdquo;
+                      </span>
+                    )}
+                  </div>
                   <svg
-                    className='w-[14px] h-[14px] text-black'
+                    className='w-[14px] h-[14px] text-black shrink-0'
                     fill='none'
                     stroke='currentColor'
                     viewBox='0 0 24 24'
