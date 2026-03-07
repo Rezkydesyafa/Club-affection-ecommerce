@@ -5,52 +5,351 @@ import { useCartStore } from '@/store/useCartStore';
 import Link from 'next/link';
 import Image from 'next/image';
 
+type ModalType = 'shipment' | 'payment' | 'voucher' | null;
+
 export default function CheckoutPage() {
   const { items, getTotalPrice, getTotalItems } = useCartStore();
   const [mounted, setMounted] = useState(false);
+  const [activeModal, setActiveModal] = useState<ModalType>(null);
+
+  // Shipment state
+  const [selectedShipment, setSelectedShipment] = useState<'jne' | 'sap'>('jne');
+  const [confirmedShipment, setConfirmedShipment] = useState<{ label: string; price: number; days: string }>({
+    label: 'JNE',
+    price: 65000,
+    days: 'Trucking (5 - 6 days)',
+  });
+
+  // Payment state
+  const [selectedPayment, setSelectedPayment] = useState<string>('qris');
+  const [confirmedPayment, setConfirmedPayment] = useState<string>('QRIS');
+
+  // Voucher state
+  const [voucherCode, setVoucherCode] = useState('');
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
+  // Lock body scroll when modal open
+  useEffect(() => {
+    if (activeModal) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => { document.body.style.overflow = ''; };
+  }, [activeModal]);
+
   if (!mounted) {
-    return <div className="min-h-screen bg-[#fafafa]" />;
+    return <div className="min-h-screen bg-white" />;
   }
 
   const subtotal = getTotalPrice();
-  const shipping = 65000;
+  const shipping = confirmedShipment.price;
   const insurance = 2500;
   const total = subtotal + shipping + insurance;
   const totalItemCount = getTotalItems();
 
+  const shipmentOptions = [
+    {
+      id: 'jne',
+      logo: 'JNE',
+      name: 'JNE',
+      service: 'Trucking (5 - 6 days)',
+      price: 65000,
+      badge: 'Cheapest',
+      insurance: true,
+    },
+    {
+      id: 'sap',
+      logo: 'SAP',
+      name: 'SAP Express',
+      service: 'ONE DAY SERVICE (1 - 2 days)',
+      price: 156000,
+      badge: 'Fastest',
+      insurance: false,
+    },
+  ];
+
+  const paymentOptions = [
+    { id: 'qris', label: 'QRIS', type: 'logo-qris' },
+    { id: 'ovo', label: 'OVO', type: 'logo-ovo' },
+    { id: 'va', label: 'Virtual Account', type: 'text' },
+    { id: 'alfamart', label: 'Alfamart', type: 'logo-alfa' },
+    { id: 'akulaku', label: 'Akulaku', type: 'text' },
+    { id: 'card', label: 'Credit/Debit Card', type: 'text' },
+  ];
+
+  function handleConfirmShipment() {
+    const opt = shipmentOptions.find((o) => o.id === selectedShipment)!;
+    setConfirmedShipment({ label: opt.name, price: opt.price, days: opt.service });
+    setActiveModal(null);
+  }
+
+  function handleConfirmPayment() {
+    const opt = paymentOptions.find((o) => o.id === selectedPayment)!;
+    setConfirmedPayment(opt.label.toUpperCase());
+    setActiveModal(null);
+  }
+
   return (
-    <div className="min-h-screen bg-white text-black font-sans pb-32">
+    <div className="min-h-screen bg-white text-black font-sans">
+      {/* Backdrop */}
+      {activeModal && (
+        <div
+          className="fixed inset-0 bg-black/40 z-40 backdrop-blur-[2px]"
+          onClick={() => setActiveModal(null)}
+        />
+      )}
+
+      {/* ───── SHIPMENT MODAL ───── */}
+      {activeModal === 'shipment' && (
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4">
+          <div className="bg-white w-full max-w-[540px] rounded-2xl shadow-2xl overflow-hidden">
+            {/* Header */}
+            <div className="flex items-center px-6 pt-6 pb-4 border-b border-gray-100">
+              <button
+                onClick={() => setActiveModal(null)}
+                className="text-[#1dad52] font-bold text-[13px] flex items-center gap-1 mr-4"
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+              <h2 className="text-[16px] font-bold tracking-wide">Shipment Method</h2>
+            </div>
+
+            <div className="px-6 py-5 max-h-[60vh] overflow-y-auto">
+              <p className="text-[12px] font-bold text-gray-700 mb-4">Recommended for you!</p>
+
+              {shipmentOptions.map((opt) => (
+                <div key={opt.id} className="mb-4 pb-4 border-b border-gray-100 last:border-0">
+                  <label className="flex items-start gap-4 cursor-pointer group">
+                    <div className="mt-[3px]">
+                      <div className={`w-[18px] h-[18px] rounded-full border-2 flex items-center justify-center transition-colors ${
+                        selectedShipment === opt.id ? 'border-[#1dad52]' : 'border-gray-300'
+                      }`}>
+                        {selectedShipment === opt.id && (
+                          <div className="w-[9px] h-[9px] rounded-full bg-[#1dad52]" />
+                        )}
+                      </div>
+                    </div>
+                    <div
+                      className="flex flex-1 items-start justify-between gap-4"
+                      onClick={() => setSelectedShipment(opt.id as 'jne' | 'sap')}
+                    >
+                      <div>
+                        <div className="flex items-center gap-2 mb-[2px]">
+                          <span className={`font-black italic tracking-tighter text-[15px] ${
+                            opt.id === 'jne' ? 'text-[#003180]' : 'text-orange-500'
+                          }`}>
+                            {opt.logo}
+                          </span>
+                          <span className="text-[13px] font-bold">{opt.name}</span>
+                        </div>
+                        <p className="text-[11px] text-gray-500 font-medium mb-2">{opt.service}</p>
+                        <span className="text-[10px] font-bold bg-gray-100 text-gray-700 px-2 py-[3px] rounded-sm">
+                          {opt.badge}
+                        </span>
+                      </div>
+                      <span className="text-[12px] font-bold shrink-0">
+                        Rp {opt.price.toLocaleString('id-ID')}
+                      </span>
+                    </div>
+                  </label>
+
+                  {opt.id === 'jne' && selectedShipment === 'jne' && (
+                    <div className="mt-3 ml-[34px] flex items-start gap-2">
+                      <div className="w-[14px] h-[14px] bg-[#1dad52] rounded-sm flex items-center justify-center shrink-0 mt-px">
+                        <svg className="w-[9px] h-[9px] text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+                        </svg>
+                      </div>
+                      <div>
+                        <p className="text-[11px] font-bold">Shipping insurance required <span className="text-[#1dad52] font-bold">+Rp 2,500</span></p>
+                        <p className="text-[10px] text-gray-500 font-medium mt-[2px]">
+                          Without insurance, loss refunds are limited to 10x shipping fee.
+                        </p>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ))}
+
+              {/* Others */}
+              <button className="w-full flex items-center justify-between py-4 text-left hover:text-gray-600">
+                <span className="text-[13px] font-bold">Others</span>
+                <svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+            </div>
+
+            {/* Footer */}
+            <div className="px-6 pb-6 pt-3 border-t border-gray-100">
+              <button
+                onClick={handleConfirmShipment}
+                className="w-full bg-[#1dad52] hover:bg-[#189645] text-white font-bold py-4 rounded-xl transition-colors text-[13px] tracking-wide"
+              >
+                Confirm
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ───── PAYMENT MODAL ───── */}
+      {activeModal === 'payment' && (
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4">
+          <div className="bg-white w-full max-w-[480px] rounded-2xl shadow-2xl overflow-hidden">
+            {/* Header */}
+            <div className="flex items-center justify-between px-6 pt-6 pb-4 border-b border-gray-100">
+              <h2 className="text-[16px] font-bold tracking-wide">Payment Method</h2>
+              <button onClick={() => setActiveModal(null)} className="text-gray-400 hover:text-black transition-colors">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+
+            <div className="px-6 py-5">
+              <div className="grid grid-cols-2 gap-3">
+                {paymentOptions.map((opt) => (
+                  <button
+                    key={opt.id}
+                    onClick={() => setSelectedPayment(opt.id)}
+                    className={`border rounded-xl p-4 flex items-center justify-center min-h-[70px] transition-all ${
+                      selectedPayment === opt.id
+                        ? 'border-[#1dad52] bg-green-50'
+                        : 'border-gray-200 hover:border-gray-300'
+                    }`}
+                  >
+                    {opt.type === 'logo-qris' && (
+                      <span className="font-black tracking-tighter text-[15px] leading-none text-gray-800">QRIS</span>
+                    )}
+                    {opt.type === 'logo-ovo' && (
+                      <span className="font-black tracking-tighter text-[17px] text-purple-600">OVO</span>
+                    )}
+                    {opt.type === 'logo-alfa' && (
+                      <div className="text-center">
+                        <span className="font-black text-[13px]">
+                          <span className="text-red-500">Alfa</span>
+                          <span className="text-blue-600">mart</span>
+                        </span>
+                      </div>
+                    )}
+                    {opt.type === 'text' && (
+                      <span className="text-[12px] font-bold text-gray-700 text-center leading-tight">{opt.label}</span>
+                    )}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Footer */}
+            <div className="px-6 pb-6 pt-2 border-t border-gray-100">
+              <button
+                onClick={handleConfirmPayment}
+                className={`w-full font-bold py-4 rounded-xl transition-colors text-[13px] tracking-wide ${
+                  selectedPayment
+                    ? 'bg-[#1dad52] hover:bg-[#189645] text-white'
+                    : 'bg-green-100 text-green-300 cursor-not-allowed'
+                }`}
+              >
+                Confirm
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ───── VOUCHER MODAL ───── */}
+      {activeModal === 'voucher' && (
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4">
+          <div className="bg-white w-full max-w-[480px] rounded-2xl shadow-2xl overflow-hidden">
+            {/* Header */}
+            <div className="flex items-center justify-between px-6 pt-6 pb-4 border-b border-gray-100">
+              <h2 className="text-[16px] font-bold tracking-wide">Vouchers</h2>
+              <button onClick={() => setActiveModal(null)} className="text-gray-400 hover:text-black transition-colors">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+
+            <div className="px-6 py-5">
+              {/* Voucher Input */}
+              <div className="flex gap-2 mb-8">
+                <input
+                  type="text"
+                  placeholder="Voucher Code"
+                  value={voucherCode}
+                  onChange={(e) => setVoucherCode(e.target.value)}
+                  className="flex-1 border border-gray-200 rounded-xl px-4 py-3 text-[13px] font-medium outline-none focus:border-[#1dad52] transition-colors placeholder:text-gray-400"
+                />
+                <button
+                  className={`px-5 py-3 rounded-xl text-[12px] font-bold transition-colors ${
+                    voucherCode.trim()
+                      ? 'bg-[#1dad52] text-white hover:bg-[#189645]'
+                      : 'bg-green-100 text-green-300 cursor-not-allowed'
+                  }`}
+                  disabled={!voucherCode.trim()}
+                >
+                  Apply
+                </button>
+              </div>
+
+              {/* Empty State */}
+              <p className="text-center text-[13px] text-gray-400 font-medium leading-[1.8] px-4">
+                It looks like you don&apos;t have any discount available
+                right now. You can apply a voucher code to redeem
+                the discount
+              </p>
+            </div>
+
+            {/* Footer */}
+            <div className="px-6 pb-6 pt-10 border-t border-gray-100">
+              <button
+                className="w-full bg-[#1dad52] hover:bg-[#189645] text-white font-bold py-4 rounded-xl transition-colors text-[13px] tracking-wide"
+                onClick={() => setActiveModal(null)}
+              >
+                Apply
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Header */}
-      <header className="border-b border-gray-200 py-4 px-6 md:px-10 flex items-center bg-white sticky top-0 z-50">
+      <header className="border-b border-gray-200 py-4 px-6 md:px-10 flex items-center bg-white sticky top-0 z-30">
         <Link href="/cart" className="hover:opacity-70 transition-opacity p-2 -ml-2">
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
           </svg>
         </Link>
       </header>
 
-      <main className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 md:pt-12">
+      <main className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 md:pt-12 pb-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16">
-          
-          {/* Left Column: Details */}
+
+          {/* ── Left Column ── */}
           <div className="lg:col-span-7 flex flex-col gap-10">
-            
+
             {/* Address Details */}
             <section>
               <h2 className="text-[14px] font-bold tracking-widest uppercase mb-[6px]">Address Details</h2>
               <p className="text-[11px] text-gray-800 font-medium mb-4">
-                Do you have a account? <Link href="/account" className="text-[#1a9b55] hover:underline">Login</Link>
+                Do you have a account?{' '}
+                <Link href="/account" className="text-[#1a9b55] hover:underline">Login</Link>
               </p>
-              
-              <div className="border border-gray-200 rounded-sm p-[18px] mb-4 relative">
+
+              <div className="border border-gray-200 rounded-sm p-[18px] mb-4">
                 <div className="flex justify-between items-start mb-1">
                   <h3 className="font-bold text-[13px] tracking-wide">Mohamad Dwi Rezky Desyafa</h3>
-                  <button className="text-[11px] text-gray-400 font-medium underline underline-offset-4 hover:text-black tracking-wide uppercase">Change</button>
+                  <button className="text-[11px] text-gray-400 font-medium underline underline-offset-4 hover:text-black tracking-wide uppercase">
+                    Change
+                  </button>
                 </div>
                 <p className="text-[12px] text-gray-400 font-medium mb-[14px]">+6281383040350</p>
                 <p className="text-[12px] text-gray-500 leading-[1.6] max-w-[90%] font-medium">
@@ -58,64 +357,71 @@ export default function CheckoutPage() {
                   Kecamatan PLERED, kabupaten PURWAKARTA 41162
                 </p>
               </div>
-              
+
               <label className="flex items-center justify-between cursor-pointer group mt-6">
                 <span className="text-[12px] font-bold tracking-wide">Make as a dropship order</span>
-                <div className="w-[18px] h-[18px] border-[1.5px] border-gray-400 rounded-sm group-hover:border-black transition-colors"></div>
+                <div className="w-[18px] h-[18px] border-[1.5px] border-gray-400 rounded-sm group-hover:border-black transition-colors" />
               </label>
             </section>
 
-            {/* Shipment Method */}
-            <section className="mt-8">
+            {/* Shipment Method — opens modal on click */}
+            <section>
               <h2 className="text-[14px] font-bold tracking-widest uppercase mb-4">Shipment Method</h2>
-              <div className="border border-gray-100 rounded-md p-4 flex items-center justify-between cursor-pointer hover:border-gray-300 transition-colors shadow-sm">
+              <button
+                onClick={() => setActiveModal('shipment')}
+                className="w-full border border-gray-100 rounded-md p-4 flex items-center justify-between cursor-pointer hover:border-gray-300 transition-colors shadow-sm"
+              >
                 <div className="flex items-center gap-[14px]">
-                  <div className="w-[42px] font-black italic text-[#003180] tracking-tighter text-[16px] leading-none">JNE</div>
-                  <span className="text-[11px] text-gray-500 font-medium tracking-wide">Trucking (5 - 6 days)</span>
+                  <span className={`font-black italic tracking-tighter text-[16px] leading-none ${confirmedShipment.label === 'JNE' ? 'text-[#003180]' : 'text-orange-500'}`}>
+                    {confirmedShipment.label}
+                  </span>
+                  <span className="text-[11px] text-gray-500 font-medium tracking-wide">{confirmedShipment.days}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-bold tracking-wide">Rp 65,000</span>
-                  <svg className="w-[14px] h-[14px] text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <span className="text-[11px] font-bold tracking-wide">Rp {confirmedShipment.price.toLocaleString('id-ID')}</span>
+                  <svg className="w-[14px] h-[14px] text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                   </svg>
                 </div>
-              </div>
+              </button>
             </section>
 
-            {/* Payment Method */}
-            <section className="mt-8">
+            {/* Payment Method — opens modal on click */}
+            <section>
               <h2 className="text-[14px] font-bold tracking-widest uppercase mb-4">Payment Method</h2>
-              <div className="border border-gray-100 rounded-md p-4 flex items-center justify-between cursor-pointer hover:border-gray-300 transition-colors shadow-sm">
+              <button
+                onClick={() => setActiveModal('payment')}
+                className="w-full border border-gray-100 rounded-md p-4 flex items-center justify-between cursor-pointer hover:border-gray-300 transition-colors shadow-sm"
+              >
                 <div className="flex items-center gap-[14px]">
-                  <span className="font-black tracking-tighter text-[15px] leading-none">QRIS</span>
+                  <span className="font-black tracking-tighter text-[15px] leading-none">
+                    {selectedPayment === 'ovo' ? (
+                      <span className="text-purple-600">OVO</span>
+                    ) : confirmedPayment}
+                  </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] text-gray-500 font-bold uppercase tracking-wider">QRIS</span>
-                  <svg className="w-[14px] h-[14px] text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <span className="text-[11px] text-gray-500 font-bold uppercase tracking-wider">{confirmedPayment}</span>
+                  <svg className="w-[14px] h-[14px] text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                   </svg>
                 </div>
-              </div>
+              </button>
             </section>
 
           </div>
 
-          {/* Right Column: Order Summary */}
+          {/* ── Right Column ── */}
           <div className="lg:col-span-5">
             <div className="sticky top-[100px] bg-white pt-2">
-              
+
               {/* Product List */}
               <div className="flex flex-col gap-6 mb-4">
                 {items.slice(0, 2).map((item) => (
                   <div key={`${item.id}-${item.variant}`} className="flex items-start justify-between">
                     <div className="flex gap-4">
                       <div className="w-[30px] h-[40px] bg-[#f5f5f5] rounded-sm relative shrink-0 overflow-hidden">
-                        <Image 
-                          src={item.image} 
-                          alt={item.name} 
-                          fill 
-                          className="object-cover"
-                        />
+                        <Image src={item.image} alt={item.name} fill className="object-cover" />
                       </div>
                       <div className="flex flex-col">
                         <h4 className="text-[10px] font-bold uppercase tracking-widest leading-none mb-[6px]">{item.name}</h4>
@@ -136,7 +442,7 @@ export default function CheckoutPage() {
                 <div className="flex justify-center mb-5 mt-2">
                   <button className="text-[11px] font-bold text-[#1a9b55] flex items-center gap-1 hover:text-[#158045]">
                     See More
-                    <svg className="w-[14px] h-[14px] mt-px" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <svg className="w-[14px] h-[14px] mt-px" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
                     </svg>
                   </button>
@@ -147,18 +453,23 @@ export default function CheckoutPage() {
               <div className="flex flex-col gap-2 mb-8 mt-6">
                 <button className="w-full border border-gray-100 shadow-sm rounded-md p-4 flex items-center justify-between hover:bg-gray-50 transition-colors">
                   <span className="text-[11px] text-gray-500 font-medium">Leave a message for delivery (Optional)</span>
-                  <svg className="w-[14px] h-[14px] text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <svg className="w-[14px] h-[14px] text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
                   </svg>
                 </button>
-                <button className="w-full border border-gray-100 shadow-sm rounded-md p-4 flex items-center justify-between hover:bg-gray-50 transition-colors">
+
+                {/* Voucher button → opens voucher modal */}
+                <button
+                  onClick={() => setActiveModal('voucher')}
+                  className="w-full border border-gray-100 shadow-sm rounded-md p-4 flex items-center justify-between hover:bg-gray-50 transition-colors"
+                >
                   <div className="flex items-center gap-3 text-gray-400">
-                    <svg className="w-[15px] h-[15px] -mt-px" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <svg className="w-[15px] h-[15px] -mt-px" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
                     </svg>
                     <span className="text-[11px] font-medium text-gray-500">Vouchers</span>
                   </div>
-                  <svg className="w-[14px] h-[14px] text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <svg className="w-[14px] h-[14px] text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
                   </svg>
                 </button>
@@ -167,11 +478,11 @@ export default function CheckoutPage() {
               {/* Cost Summary */}
               <div className="border-t border-gray-100 pt-7 mb-7 flex flex-col gap-[14px]">
                 <div className="flex justify-between items-center">
-                  <span className="text-[11px] font-bold text-black tracking-wide">Subtotal <span className="font-bold text-black ml-[2px]">· {totalItemCount} items</span></span>
+                  <span className="text-[11px] font-bold text-black tracking-wide">Subtotal <span className="ml-[2px]">· {totalItemCount} items</span></span>
                   <span className="text-[11px] font-bold">Rp {subtotal.toLocaleString('id-ID')}</span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-[11px] font-bold text-black tracking-wide">Shipping <span className="font-bold text-black ml-[2px]">· 6.0kg</span></span>
+                  <span className="text-[11px] font-bold text-black tracking-wide">Shipping <span className="ml-[2px]">· 6.0kg</span></span>
                   <span className="text-[11px] font-bold">Rp {shipping.toLocaleString('id-ID')}</span>
                 </div>
                 <div className="flex justify-between items-center">
@@ -180,26 +491,26 @@ export default function CheckoutPage() {
                 </div>
               </div>
 
-              {/* Total Summary */}
+              {/* Total */}
               <div className="border-t border-gray-200 pt-6 mb-6 flex justify-between items-center">
                 <span className="text-[12px] font-bold tracking-wide">Total Payment</span>
                 <span className="text-[15px] font-bold tracking-wide">Rp {total.toLocaleString('id-ID')}</span>
               </div>
 
               <div className="flex justify-center mb-5 text-gray-400 gap-1 items-center">
-                <svg className="w-[10px] h-[10px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <svg className="w-[10px] h-[10px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                 </svg>
                 <span className="text-[9px] uppercase font-bold tracking-widest text-[#a1a1aa]">Secure Payment | Your payment is encrypted.</span>
               </div>
 
-              {/* Action */}
               <button className="w-full bg-[#1dad52] hover:bg-[#189645] text-white font-bold tracking-wide py-[14px] rounded-[6px] transition-colors mb-2 text-[12px]">
                 Order Now
               </button>
-              
+
               <p className="text-center text-[9px] text-gray-400 font-medium tracking-wide">
-                By placing your order, you agree to our <Link href="#" className="font-bold text-[#1dad52] hover:underline">Terms & Conditions</Link>
+                By placing your order, you agree to our{' '}
+                <Link href="#" className="font-bold text-[#1dad52] hover:underline">Terms & Conditions</Link>
               </p>
             </div>
           </div>
