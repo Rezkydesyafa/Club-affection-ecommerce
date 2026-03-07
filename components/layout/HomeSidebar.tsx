@@ -5,9 +5,9 @@ import Link from 'next/link';
 
 export default function HomeSidebar() {
   const [openSections, setOpenSections] = useState({
-    rtw: true,
-    shoes: true,
-    acc: true,
+    rtw: false,
+    shoes: false,
+    acc: false,
   });
 
   const toggleSection = (section: keyof typeof openSections) => {

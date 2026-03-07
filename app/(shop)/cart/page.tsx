@@ -45,8 +45,8 @@ export default function CartPage() {
 
   return (
     <div className='min-h-screen bg-white pb-32'>
-      {/* Header (Back nav) - Assuming global layout might not have this specific to cart */}
-      <header className='border-b border-gray-100 flex items-center px-4 py-4 md:px-8'>
+      {/* Header (Back nav) */}
+      <header className='border-b border-gray-100 flex items-center px-4 py-4 md:px-8 sticky top-0 z-30 bg-white'>
         <Link
           href='/'
           className='flex items-center gap-2 hover:bg-gray-50 px-2 py-1 rounded-md transition-colors'
