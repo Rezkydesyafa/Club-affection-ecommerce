@@ -33,16 +33,22 @@ export const useCartStore = create<CartState>()(
         );
         
         if (existingItem) {
+          const limit = existingItem.stock || 99; // Default max if stock is undefined
+          const newQuantity = Math.min(existingItem.quantity + item.quantity, limit);
+          
           return {
             items: state.items.map((i) =>
               i.id === item.id && i.variant === item.variant
-                ? { ...i, quantity: i.quantity + item.quantity }
+                ? { ...i, quantity: newQuantity }
                 : i
             ),
           };
         }
         
-        return { items: [...state.items, item] };
+        // Block initial add if requested quantity exceeds stock immediately
+        const limit = item.stock || 99;
+        const boundedItem = { ...item, quantity: Math.min(item.quantity, limit) };
+        return { items: [...state.items, boundedItem] };
       }),
       
       removeFromCart: (id, variant) => set((state) => ({
@@ -57,11 +63,13 @@ export const useCartStore = create<CartState>()(
         }
         
         return {
-          items: state.items.map((i) =>
-            i.id === id && i.variant === variant
-              ? { ...i, quantity }
-              : i
-          ),
+          items: state.items.map((i) => {
+            if (i.id === id && i.variant === variant) {
+              const limit = i.stock || 99;
+              return { ...i, quantity: Math.min(quantity, limit) };
+            }
+            return i;
+          }),
         };
       }),
       

@@ -96,7 +96,8 @@ export default function CartItemCard({
               <span className="text-[13px] w-4 text-center">{quantity}</span>
               <button 
                 onClick={handleIncrease}
-                className="text-green-500 hover:text-green-600 w-4 h-4 flex items-center justify-center text-lg"
+                className="text-green-500 hover:text-green-600 w-4 h-4 flex items-center justify-center text-lg disabled:opacity-30 disabled:cursor-not-allowed"
+                disabled={stock !== undefined && quantity >= stock}
               >
                 +
               </button>

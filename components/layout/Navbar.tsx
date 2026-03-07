@@ -26,7 +26,12 @@ export default function Navbar() {
   }, []);
 
   const isHome = pathname === '/';
+  const isCart = pathname === '/cart';
   const isTransparent = isHome && !isScrolled;
+
+  if (isCart) {
+    return null;
+  }
 
   return (
     <>

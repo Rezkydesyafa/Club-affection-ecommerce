@@ -2,6 +2,11 @@
 
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Navigation } from 'swiper/modules';
+import 'swiper/css';
+import 'swiper/css/navigation';
 import { PRODUCTS } from '@/data/products';
 import { useCartStore } from '@/store/useCartStore';
 
@@ -15,11 +20,28 @@ export default function ProductDetail({ slug }: ProductDetailProps) {
   const [showWhatsAppPopup, setShowWhatsAppPopup] = useState<boolean>(false);
   const [showVoucherPopup, setShowVoucherPopup] = useState<boolean>(false);
   const [isFullscreenImage, setIsFullscreenImage] = useState<boolean>(false);
-  const [isAdding, setIsAdding] = useState<boolean>(false);
+  const [showSizeError, setShowSizeError] = useState<boolean>(false);
+  const [showAddedToCartModal, setShowAddedToCartModal] = useState<boolean>(false);
   
-  const { addToCart } = useCartStore();
+  const { addToCart, items } = useCartStore();
 
-  const maxQuantity = 10; // Simple validation max
+  // Find product by slug earlier so we can use its attributes
+  const product = PRODUCTS.find((p) => {
+    const productSlug = p.name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/(^-|-$)/g, '');
+    return productSlug === slug;
+  });
+
+  const productStock = product?.stock ?? 99; // Default max 
+
+  // How many are already in the cart for this size?
+  const itemsInCart = items.find(
+    i => i.id === product?.id?.toString() && i.variant === selectedSize
+  )?.quantity || 0;
+
+  const maxQuantity = Math.max(0, productStock - itemsInCart);
 
   const handleDecreaseQuantity = () => {
     if (quantity > 1) {
@@ -32,15 +54,6 @@ export default function ProductDetail({ slug }: ProductDetailProps) {
       setQuantity(quantity + 1);
     }
   };
-
-  // Find product by slug
-  const product = PRODUCTS.find((p) => {
-    const productSlug = p.name
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/(^-|-$)/g, '');
-    return productSlug === slug;
-  });
 
   // Calculate title from slug as fallback if not found
   const fallbackTitle = slug
@@ -81,11 +94,9 @@ export default function ProductDetail({ slug }: ProductDetailProps) {
 
   const handleAddToCart = () => {
     if (!selectedSize) {
-      alert('Please select a size first.');
+      setShowSizeError(true);
       return;
     }
-
-    setIsAdding(true);
     
     addToCart({
       id: product.id.toString(),
@@ -94,15 +105,11 @@ export default function ProductDetail({ slug }: ProductDetailProps) {
       price: parsePrice(price),
       image: selectedImage,
       quantity: quantity,
-      stock: 50, // Dummy stock
+      stock: productStock,
     });
 
-    // Reset button state after brief delay for visual feedback
-    setTimeout(() => {
-      setIsAdding(false);
-      setQuantity(1);
-      setSelectedSize(null);
-    }, 600);
+    // Show success modal
+    setShowAddedToCartModal(true);
   };
 
   return (
@@ -265,7 +272,10 @@ export default function ProductDetail({ slug }: ProductDetailProps) {
             {['S', 'M', 'L', 'XL'].map((size) => (
               <button
                 key={size}
-                onClick={() => setSelectedSize(size)}
+                onClick={() => {
+                  setSelectedSize(size);
+                  setShowSizeError(false); // Clear error on select
+                }}
                 className={`w-12 h-12 flex items-center justify-center border-2 text-sm font-bold transition-all ${
                   selectedSize === size
                     ? 'border-primary text-primary dark:border-green-400 dark:text-green-400 bg-gray-50 dark:bg-gray-800'
@@ -276,6 +286,12 @@ export default function ProductDetail({ slug }: ProductDetailProps) {
               </button>
             ))}
           </div>
+          {/* Inline Validation Error */}
+          {showSizeError && (
+            <p className="text-red-500 text-[11px] mt-2 font-medium tracking-wide">
+              Please select your size first.
+            </p>
+          )}
         </div>
 
         {/* Quantity Selection */}
@@ -304,9 +320,14 @@ export default function ProductDetail({ slug }: ProductDetailProps) {
               </span>
             </button>
           </div>
-          {quantity >= maxQuantity && (
+          {quantity >= maxQuantity && selectedSize && maxQuantity > 0 && (
             <p className='text-[10px] text-red-500 mt-2 font-medium tracking-wide uppercase'>
-              Maximum {maxQuantity} items per order
+              Maximum {productStock} stock reached for {selectedSize}
+            </p>
+          )}
+          {maxQuantity === 0 && selectedSize && (
+            <p className='text-[10px] text-red-500 mt-2 font-medium tracking-wide uppercase'>
+              You have added all available stock ({productStock}) to your cart
             </p>
           )}
         </div>
@@ -318,14 +339,9 @@ export default function ProductDetail({ slug }: ProductDetailProps) {
         ) : (
           <button 
             onClick={handleAddToCart}
-            disabled={isAdding}
-            className={`w-full text-white font-bold py-3 rounded-sm transition shadow-sm mb-10 text-xs uppercase tracking-widest block ${
-              isAdding 
-                ? 'bg-green-800' 
-                : 'bg-[#1da046] hover:bg-green-700 border-b-4 border-green-800 active:border-b-0 active:translate-y-1'
-            }`}
+            className='w-full bg-[#1da046] hover:bg-green-700 text-white font-bold py-3 rounded-sm transition shadow-sm mb-10 text-xs uppercase tracking-widest border-b-4 border-green-800 active:border-b-0 active:translate-y-1 block'
           >
-            {isAdding ? 'Added to Cart ✓' : 'Add to Cart'}
+            Add to Cart
           </button>
         )}
 
@@ -516,6 +532,167 @@ export default function ProductDetail({ slug }: ProductDetailProps) {
               src={selectedImage}
               onClick={() => setIsFullscreenImage(false)}
             />
+          </div>
+        </div>
+      )}
+
+      {/* Added to Cart Success Modal (Image Reference Design) */}
+      {showAddedToCartModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-[2px] px-4 sm:px-6 transition-opacity py-4">
+          <div className="relative w-full max-w-3xl bg-white dark:bg-[#111111] rounded-2xl shadow-2xl overflow-hidden animate-in zoom-in-95 fade-in duration-200">
+            {/* Header & Close */}
+            <div className="flex items-center justify-between px-6 py-4 border-b border-gray-50 dark:border-gray-800">
+              <h2 className="text-[15px] font-bold text-black dark:text-white tracking-wide">
+                Product Added to Cart
+              </h2>
+              <button 
+                onClick={() => {
+                  setShowAddedToCartModal(false);
+                  setQuantity(1);
+                  setSelectedSize(null);
+                }}
+                className="text-black hover:text-gray-500 dark:text-white dark:hover:text-gray-300 transition-colors"
+                aria-label="Close modal"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M18 6L6 18M6 6l12 12"></path>
+                </svg>
+              </button>
+            </div>
+
+            {/* Content Body */}
+            <div className="px-6 pb-6 pt-5">
+              
+              {/* Product Added Overview Box */}
+              <div className="bg-[#f0f2f5] dark:bg-gray-900 rounded-xl p-3.5 flex flex-col sm:flex-row items-start sm:items-center gap-4 justify-between">
+                
+                {/* Left side: Image + Details */}
+                <div className="flex items-center gap-4 flex-1 overflow-hidden">
+                  <div className="w-[64px] h-[72px] shrink-0 bg-white dark:bg-gray-800 rounded border border-gray-100 dark:border-gray-700 relative overflow-hidden flex items-center justify-center p-1.5">
+                     <Image 
+                        src={selectedImage} 
+                        alt={title} 
+                        fill
+                        className="object-contain" // Keep aspect ratio without cropping
+                      />
+                  </div>
+                  <div className="flex flex-col min-w-0">
+                    <h3 className="text-[12px] sm:text-[14px] font-bold text-black dark:text-white tracking-wide uppercase leading-snug line-clamp-1 truncate">
+                      {title} {selectedSize && `- ${selectedSize}`}
+                    </h3>
+                    <p className="text-[12px] sm:text-[13px] font-semibold text-black dark:text-white mt-1">
+                      Rp {parsePrice(price).toLocaleString('id-ID')}
+                    </p>
+                    <p className="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5">
+                      {quantity} items
+                    </p>
+                  </div>
+                </div>
+
+                {/* Right side: CTAs */}
+                <div className="flex gap-3 w-full sm:w-auto mt-3 sm:mt-0 shrink-0">
+                  <Link 
+                    href="/cart"
+                    className="flex-1 sm:flex-none h-[38px] lg:h-[42px] px-5 flex items-center justify-center rounded-full border border-[#1da046] text-[#1da046] bg-white hover:bg-green-50 transition-colors text-[11px] lg:text-[13px] font-bold tracking-wide"
+                  >
+                    View Cart
+                  </Link>
+                  <Link 
+                    href="/checkout"
+                    className="flex-1 sm:flex-none h-[38px] lg:h-[42px] px-5 flex items-center justify-center rounded-full bg-[#1da046] hover:bg-green-700 text-white transition-colors text-[11px] lg:text-[13px] font-bold tracking-wide shadow-sm"
+                  >
+                    Buy It Now
+                  </Link>
+                </div>
+              </div>
+
+              {/* Separator */}
+              <div className="w-full h-px bg-gray-200 dark:bg-gray-800 my-6"></div>
+
+              {/* Recently Ordered Carousel Section */}
+              <div className="w-full">
+                <div className="flex justify-between items-center mb-4">
+                  <h3 className="text-[14px] font-bold text-black dark:text-white tracking-wide">
+                    Recently Ordered
+                  </h3>
+                  
+                  {/* Custom Swiper Nav Arrows */}
+                  <div className="flex items-center gap-1.5">
+                    <button className="swiper-button-prev-custom text-green-600 hover:text-green-700 p-1 disabled:opacity-30">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                    </button>
+                    <span className="text-gray-300 dark:text-gray-600 text-[12px]">|</span>
+                    <button className="swiper-button-next-custom text-green-600 hover:text-green-700 p-1 disabled:opacity-30">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div className="relative">
+                  <Swiper
+                    modules={[Navigation]}
+                    spaceBetween={16}
+                    slidesPerView={2.5}
+                    navigation={{
+                      prevEl: '.swiper-button-prev-custom',
+                      nextEl: '.swiper-button-next-custom',
+                    }}
+                    breakpoints={{
+                      640: { slidesPerView: 3.5 },
+                      768: { slidesPerView: 4.5 },
+                    }}
+                    className="pb-4"
+                  >
+                    {PRODUCTS.slice(3, 8).map((relatedProduct) => (
+                      <SwiperSlide key={relatedProduct.id}>
+                        <div className="group flex flex-col h-full cursor-pointer relative">
+                          <Link href={`/products/${relatedProduct.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')}`} className="flex-1 flex flex-col">
+                            {/* Image Container Aspect Ratio */}
+                            <div className="w-full aspect-3/4 rounded-lg overflow-hidden bg-[#f8f8f8] dark:bg-gray-800 relative mb-3">
+                              <Image
+                                src={relatedProduct.images?.[0] || relatedProduct.image}
+                                alt={relatedProduct.name}
+                                fill
+                                className="object-cover group-hover:scale-105 transition-transform duration-500"
+                              />
+                            </div>
+                            
+                            {/* Product Info */}
+                            <h4 className="text-[11px] font-bold text-black dark:text-white uppercase leading-tight tracking-wide mb-1 line-clamp-2">
+                              {relatedProduct.name}
+                            </h4>
+                            <p className="text-[11px] text-black dark:text-white font-medium">
+                              {relatedProduct.price}
+                            </p>
+                          </Link>
+                          
+                          {/* Quick Add icon overlay (bottom right of image) */}
+                          <button 
+                            onClick={() => {
+                              addToCart({
+                                id: relatedProduct.id.toString(),
+                                name: relatedProduct.name,
+                                price: parsePrice(relatedProduct.price),
+                                originalPrice: undefined,
+                                image: relatedProduct.images?.[0] || relatedProduct.image,
+                                variant: 'S', // Using variant instead of size, matching CartItem interface
+                                quantity: 1, // Need to specify quantity being added
+                                stock: relatedProduct.stock
+                              });
+                            }}
+                            className="absolute bottom-16 right-2 w-7 h-7 bg-white/90 backdrop-blur rounded-full flex items-center justify-center shadow-sm opacity-0 group-hover:opacity-100 transition-opacity text-black hover:bg-black hover:text-white"
+                            aria-label="Quick Add to Cart"
+                          >
+                            <span className="material-symbols-outlined text-[14px]">shopping_bag</span>
+                          </button>
+                        </div>
+                      </SwiperSlide>
+                    ))}
+                  </Swiper>
+                </div>
+              </div>
+
+            </div>
           </div>
         </div>
       )}

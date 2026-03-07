@@ -10,34 +10,18 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import { useCartStore } from '@/store/useCartStore';
 import CartItemCard from '@/components/features/cart/CartItemCard';
+import { PRODUCTS } from '@/data/products';
 
-// Dummy data for "Recently Ordered"
-const RECENTLY_ORDERED = [
-  {
-    id: 'r1',
-    name: 'HECATE - VORGE CAMO BOOTS',
-    price: 1499000,
-    image: '/placeholder-image.jpg',
-  },
-  {
-    id: 'r2',
-    name: 'HECATE - SIREN TEE',
-    price: 300000,
-    image: '/placeholder-image.jpg',
-  },
-  {
-    id: 'r3',
-    name: 'HECATE - VOID SHORT PANTS',
-    price: 450000,
-    image: '/placeholder-image.jpg',
-  },
-  {
-    id: 'r4',
-    name: 'HECATE - CHARMS TEE',
-    price: 395000,
-    image: '/placeholder-image.jpg',
-  },
-];
+// Get a few actual products to serve as "Recently Ordered" recommendations
+const RECENTLY_ORDERED = PRODUCTS.slice(0, 5).map(product => ({
+  id: product.id.toString(),
+  name: product.name,
+  price: typeof product.price === 'string' 
+    ? parseInt(product.price.replace(/[^0-9]/g, ''), 10) 
+    : product.price,
+  image: product.image,
+  slug: product.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
+}));
 
 export default function CartPage() {
   const { items, getTotalItems, getTotalPrice } = useCartStore();
@@ -140,27 +124,33 @@ export default function CartPage() {
           >
             {RECENTLY_ORDERED.map((item) => (
               <SwiperSlide key={item.id}>
-                <div className="flex flex-col gap-3">
-                  <div className="aspect-3/4 bg-[#f5f5f5] w-full relative group cursor-pointer">
+                <Link href={`/products/${item.slug}`} className="flex flex-col gap-3 group">
+                  <div className="aspect-3/4 bg-[#f5f5f5] w-full relative group cursor-pointer overflow-hidden">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={item.image}
                       alt={item.name}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    <button className="absolute bottom-2 right-2 w-8 h-8 bg-white rounded-full items-center justify-center flex shadow-sm opacity-0 group-hover:opacity-100 transition-opacity">
-                      <Icon icon="lucide:shopping-bag" className="w-4 h-4 text-black" />
+                    <button 
+                      onClick={(e) => {
+                        e.preventDefault(); // Prevent navigating if they just want to add to cart
+                        // You could wire this up to addToCart directly if needed
+                      }}
+                      className="absolute bottom-2 right-2 w-8 h-8 bg-white rounded-full items-center justify-center flex shadow-sm opacity-0 group-hover:opacity-100 transition-opacity z-10 hover:bg-black hover:text-white"
+                    >
+                      <Icon icon="lucide:shopping-bag" className="w-4 h-4" />
                     </button>
                   </div>
                   <div>
-                    <h3 className="text-[11px] font-medium tracking-wide uppercase line-clamp-2">
+                    <h3 className="text-[11px] font-medium tracking-wide uppercase line-clamp-2 min-h-[32px]">
                       {item.name}
                     </h3>
                     <p className="text-[11px] font-medium mt-1">
                       Rp {item.price.toLocaleString('id-ID')}
                     </p>
                   </div>
-                </div>
+                </Link>
               </SwiperSlide>
             ))}
           </Swiper>

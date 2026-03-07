@@ -20,6 +20,7 @@ export const PRODUCTS: Product[] = [
     ],
     badge: 'FREE SHIPPING',
     badgeColor: 'bg-blue-600',
+    stock: 25,
   },
   {
     id: 2,
@@ -40,6 +41,7 @@ export const PRODUCTS: Product[] = [
     badge: 'FREE SHIPPING',
     badgeColor: 'bg-blue-600',
     blend: true,
+    stock: 50,
   },
   {
     id: 3,
@@ -58,6 +60,7 @@ export const PRODUCTS: Product[] = [
     badge: 'FREE SHIPPING',
     badgeColor: 'bg-blue-600',
     action: 'Buy',
+    stock: 5,
   },
   {
     id: 4,
@@ -77,6 +80,7 @@ export const PRODUCTS: Product[] = [
     ],
     badge: 'FREE SHIPPING',
     badgeColor: 'bg-blue-600',
+    stock: 12,
   },
   {
     id: 5,
@@ -98,6 +102,7 @@ export const PRODUCTS: Product[] = [
     badgeColor: 'bg-gray-500',
     secondaryBadge: 'FREE SHIPPING',
     secondaryBadgeColor: 'bg-blue-600',
+    stock: 2,
   },
   {
     id: 6,
@@ -117,6 +122,7 @@ export const PRODUCTS: Product[] = [
     ],
     badge: 'FREE SHIPPING',
     badgeColor: 'bg-blue-600',
+    stock: 15,
   },
   {
     id: 7,
@@ -138,6 +144,7 @@ export const PRODUCTS: Product[] = [
     badgeColor: 'bg-black',
     blend: true,
     soldOut: true,
+    stock: 0,
   },
   {
     id: 8,
@@ -159,6 +166,7 @@ export const PRODUCTS: Product[] = [
     badgeColor: 'bg-black',
     opacity: true,
     soldOut: true,
+    stock: 0,
   },
   {
     id: 9,
@@ -181,5 +189,6 @@ export const PRODUCTS: Product[] = [
     blend: true,
     action: 'Notify Me',
     soldOut: true,
+    stock: 0,
   },
 ];
