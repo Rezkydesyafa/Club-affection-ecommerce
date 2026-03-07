@@ -15,4 +15,5 @@ export interface Product {
   blend?: boolean;
   opacity?: boolean;
   soldOut?: boolean;
+  stock?: number;
 }

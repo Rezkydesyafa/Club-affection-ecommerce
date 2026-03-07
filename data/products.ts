@@ -20,6 +20,7 @@ export const PRODUCTS: Product[] = [
     ],
     badge: 'FREE SHIPPING',
     badgeColor: 'bg-blue-600',
+    stock: 25,
   },
   {
     id: 2,
@@ -40,6 +41,7 @@ export const PRODUCTS: Product[] = [
     badge: 'FREE SHIPPING',
     badgeColor: 'bg-blue-600',
     blend: true,
+    stock: 50,
   },
   {
     id: 3,
@@ -49,17 +51,16 @@ export const PRODUCTS: Product[] = [
       'Iconic Charms Tee with a distressed wash finish. Bold graphic print on the front and back for maximum presence.',
     material: 'Washed Heavyweight Cotton 20s',
     color: 'Washed Black',
-    image:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuB0AGATxWbBLFt4ax8Bcx60Xpwo1Kn1uKWKRUrQOVw-McUdzPq7nRHgaibtkkIsiKLoybKhjsmR5ZXm83pNTWSQ9iIDYF6F4Ei1IEBnX45DR0c9BjeD084nUyElonQvVDZcz4Oc3GZxGTpGbSohAOPzZLp9x0ip6GA7RNGAgUO45HWOPc9PANhZnCjWDli9jHV-kGhRUu5PUeW7rByEcQBaul5LFUNNVUnVjf73R-3R9mIcI0POmHIrvci06SQqNCa9rBlRHLqcd6zN',
+    image: '/hero/clubaffaction_1.jpeg',
     images: [
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuB0AGATxWbBLFt4ax8Bcx60Xpwo1Kn1uKWKRUrQOVw-McUdzPq7nRHgaibtkkIsiKLoybKhjsmR5ZXm83pNTWSQ9iIDYF6F4Ei1IEBnX45DR0c9BjeD084nUyElonQvVDZcz4Oc3GZxGTpGbSohAOPzZLp9x0ip6GA7RNGAgUO45HWOPc9PANhZnCjWDli9jHV-kGhRUu5PUeW7rByEcQBaul5LFUNNVUnVjf73R-3R9mIcI0POmHIrvci06SQqNCa9rBlRHLqcd6zN',
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuAW5HSL-wmLAG2v5ilysFbJKKIapIhTqyV_Td_fVa3nu3ROSt5SMs5AV3vuMztm00CQwiDfMDUcc6iTI0_0ZfTu_Sn9CHYOCuGcmkHt-z_fYMwf-U3jWRVSGCm_BWFgGsSbLTOMuA9fBw3NQS3dOAQu-ydaKROBRU4c7F-6NelXBXWlchsG7vGzC5B1KrQc3odulywq0JPaw8WC2-x_DbPyPaGkvztoAr07awba_nffQBqZCR-fuqKv4mrQFjT59yOqLVaBFh0XtowJ',
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuB0AGATxWbBLFt4ax8Bcx60Xpwo1Kn1uKWKRUrQOVw-McUdzPq7nRHgaibtkkIsiKLoybKhjsmR5ZXm83pNTWSQ9iIDYF6F4Ei1IEBnX45DR0c9BjeD084nUyElonQvVDZcz4Oc3GZxGTpGbSohAOPzZLp9x0ip6GA7RNGAgUO45HWOPc9PANhZnCjWDli9jHV-kGhRUu5PUeW7rByEcQBaul5LFUNNVUnVjf73R-3R9mIcI0POmHIrvci06SQqNCa9rBlRHLqcd6zN',
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuAW5HSL-wmLAG2v5ilysFbJKKIapIhTqyV_Td_fVa3nu3ROSt5SMs5AV3vuMztm00CQwiDfMDUcc6iTI0_0ZfTu_Sn9CHYOCuGcmkHt-z_fYMwf-U3jWRVSGCm_BWFgGsSbLTOMuA9fBw3NQS3dOAQu-ydaKROBRU4c7F-6NelXBXWlchsG7vGzC5B1KrQc3odulywq0JPaw8WC2-x_DbPyPaGkvztoAr07awba_nffQBqZCR-fuqKv4mrQFjT59yOqLVaBFh0XtowJ',
+      '/hero/clubaffaction_1.jpeg',
+      '/hero/clubaffaction_3.jpeg',
+      '/hero/clubaffaction_3.jpeg',
     ],
     badge: 'FREE SHIPPING',
     badgeColor: 'bg-blue-600',
     action: 'Buy',
+    stock: 5,
   },
   {
     id: 4,
@@ -79,6 +80,7 @@ export const PRODUCTS: Product[] = [
     ],
     badge: 'FREE SHIPPING',
     badgeColor: 'bg-blue-600',
+    stock: 12,
   },
   {
     id: 5,
@@ -100,6 +102,7 @@ export const PRODUCTS: Product[] = [
     badgeColor: 'bg-gray-500',
     secondaryBadge: 'FREE SHIPPING',
     secondaryBadgeColor: 'bg-blue-600',
+    stock: 2,
   },
   {
     id: 6,
@@ -119,6 +122,7 @@ export const PRODUCTS: Product[] = [
     ],
     badge: 'FREE SHIPPING',
     badgeColor: 'bg-blue-600',
+    stock: 15,
   },
   {
     id: 7,
@@ -140,6 +144,7 @@ export const PRODUCTS: Product[] = [
     badgeColor: 'bg-black',
     blend: true,
     soldOut: true,
+    stock: 0,
   },
   {
     id: 8,
@@ -161,6 +166,7 @@ export const PRODUCTS: Product[] = [
     badgeColor: 'bg-black',
     opacity: true,
     soldOut: true,
+    stock: 0,
   },
   {
     id: 9,
@@ -183,5 +189,6 @@ export const PRODUCTS: Product[] = [
     blend: true,
     action: 'Notify Me',
     soldOut: true,
+    stock: 0,
   },
 ];

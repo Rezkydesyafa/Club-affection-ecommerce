@@ -2,7 +2,13 @@
 
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Navigation } from 'swiper/modules';
+import 'swiper/css';
+import 'swiper/css/navigation';
 import { PRODUCTS } from '@/data/products';
+import { useCartStore } from '@/store/useCartStore';
 
 interface ProductDetailProps {
   slug: string;
@@ -10,10 +16,16 @@ interface ProductDetailProps {
 
 export default function ProductDetail({ slug }: ProductDetailProps) {
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
+  const [quantity, setQuantity] = useState<number>(1);
   const [showWhatsAppPopup, setShowWhatsAppPopup] = useState<boolean>(false);
   const [showVoucherPopup, setShowVoucherPopup] = useState<boolean>(false);
+  const [isFullscreenImage, setIsFullscreenImage] = useState<boolean>(false);
+  const [showSizeError, setShowSizeError] = useState<boolean>(false);
+  const [showAddedToCartModal, setShowAddedToCartModal] = useState<boolean>(false);
+  
+  const { addToCart, items } = useCartStore();
 
-  // Find product by slug
+  // Find product by slug earlier so we can use its attributes
   const product = PRODUCTS.find((p) => {
     const productSlug = p.name
       .toLowerCase()
@@ -21,6 +33,27 @@ export default function ProductDetail({ slug }: ProductDetailProps) {
       .replace(/(^-|-$)/g, '');
     return productSlug === slug;
   });
+
+  const productStock = product?.stock ?? 99; // Default max 
+
+  // How many are already in the cart for this size?
+  const itemsInCart = items.find(
+    i => i.id === product?.id?.toString() && i.variant === selectedSize
+  )?.quantity || 0;
+
+  const maxQuantity = Math.max(0, productStock - itemsInCart);
+
+  const handleDecreaseQuantity = () => {
+    if (quantity > 1) {
+      setQuantity(quantity - 1);
+    }
+  };
+
+  const handleIncreaseQuantity = () => {
+    if (quantity < maxQuantity) {
+      setQuantity(quantity + 1);
+    }
+  };
 
   // Calculate title from slug as fallback if not found
   const fallbackTitle = slug
@@ -54,6 +87,31 @@ export default function ProductDetail({ slug }: ProductDetailProps) {
     return <div className='py-24 text-center'>Product not found.</div>;
   }
 
+  // Helper to convert "Rp 200,000" into 200000
+  const parsePrice = (priceStr: string) => {
+    return parseInt(priceStr.replace(/[^0-9]/g, ''), 10);
+  };
+
+  const handleAddToCart = () => {
+    if (!selectedSize) {
+      setShowSizeError(true);
+      return;
+    }
+    
+    addToCart({
+      id: product.id.toString(),
+      name: title,
+      variant: selectedSize,
+      price: parsePrice(price),
+      image: selectedImage,
+      quantity: quantity,
+      stock: productStock,
+    });
+
+    // Show success modal
+    setShowAddedToCartModal(true);
+  };
+
   return (
     <div className='flex-1 flex flex-col lg:flex-row gap-12'>
       {/* Middle: Product Images & Measurements */}
@@ -64,12 +122,17 @@ export default function ProductDetail({ slug }: ProductDetailProps) {
           </h1>
         </div>
 
-        <div className='w-full max-w-md mx-auto mb-10 relative bg-white dark:bg-[#1e1e1e] rounded-sm p-4 overflow-hidden'>
-          <img
-            alt='Product Full View'
-            className='w-full h-auto object-contain mx-auto mix-blend-multiply dark:mix-blend-normal transition-opacity duration-300'
-            src={selectedImage}
-          />
+        <div
+          className='w-full max-w-md mx-auto mb-10 relative bg-white dark:bg-[#1e1e1e] rounded-sm p-4 overflow-hidden cursor-zoom-in group'
+          onClick={() => setIsFullscreenImage(true)}
+        >
+          <div className='relative w-full aspect-3/4 overflow-hidden'>
+            <img
+              alt='Product Full View'
+              className='absolute inset-0 w-full h-full object-cover mix-blend-multiply dark:mix-blend-normal transition-transform duration-300 group-hover:scale-[1.02]'
+              src={selectedImage}
+            />
+          </div>
         </div>
 
         <div className='w-full max-w-xs mx-auto mb-12 text-center'>
@@ -209,7 +272,10 @@ export default function ProductDetail({ slug }: ProductDetailProps) {
             {['S', 'M', 'L', 'XL'].map((size) => (
               <button
                 key={size}
-                onClick={() => setSelectedSize(size)}
+                onClick={() => {
+                  setSelectedSize(size);
+                  setShowSizeError(false); // Clear error on select
+                }}
                 className={`w-12 h-12 flex items-center justify-center border-2 text-sm font-bold transition-all ${
                   selectedSize === size
                     ? 'border-primary text-primary dark:border-green-400 dark:text-green-400 bg-gray-50 dark:bg-gray-800'
@@ -220,6 +286,50 @@ export default function ProductDetail({ slug }: ProductDetailProps) {
               </button>
             ))}
           </div>
+          {/* Inline Validation Error */}
+          {showSizeError && (
+            <p className="text-red-500 text-[11px] mt-2 font-medium tracking-wide">
+              Please select your size first.
+            </p>
+          )}
+        </div>
+
+        {/* Quantity Selection */}
+        <div className='mb-10'>
+          <p className='text-sm font-bold mb-3'>Quantity</p>
+          <div className='inline-flex items-center border border-gray-200 dark:border-gray-800 rounded-sm bg-white dark:bg-[#1e1e1e]'>
+            <button
+              onClick={handleDecreaseQuantity}
+              disabled={quantity <= 1}
+              className='w-12 h-12 flex items-center justify-center text-gray-500 hover:text-black dark:text-gray-400 dark:hover:text-white transition-colors disabled:opacity-30 disabled:cursor-not-allowed group rounded-l-sm'
+            >
+              <span className='material-symbols-outlined text-lg transition-transform group-active:scale-95 group-hover:scale-110'>
+                remove
+              </span>
+            </button>
+            <div className='w-12 h-12 flex items-center justify-center text-sm font-bold border-l border-r border-gray-200 dark:border-gray-800 font-mono'>
+              {quantity}
+            </div>
+            <button
+              onClick={handleIncreaseQuantity}
+              disabled={quantity >= maxQuantity}
+              className='w-12 h-12 flex items-center justify-center text-gray-500 hover:text-black dark:text-gray-400 dark:hover:text-white transition-colors disabled:opacity-30 disabled:cursor-not-allowed group rounded-r-sm'
+            >
+              <span className='material-symbols-outlined text-lg transition-transform group-active:scale-95 group-hover:scale-110'>
+                add
+              </span>
+            </button>
+          </div>
+          {quantity >= maxQuantity && selectedSize && maxQuantity > 0 && (
+            <p className='text-[10px] text-red-500 mt-2 font-medium tracking-wide uppercase'>
+              Maximum {productStock} stock reached for {selectedSize}
+            </p>
+          )}
+          {maxQuantity === 0 && selectedSize && (
+            <p className='text-[10px] text-red-500 mt-2 font-medium tracking-wide uppercase'>
+              You have added all available stock ({productStock}) to your cart
+            </p>
+          )}
         </div>
 
         {product?.soldOut ? (
@@ -227,7 +337,10 @@ export default function ProductDetail({ slug }: ProductDetailProps) {
             Sold Out
           </button>
         ) : (
-          <button className='w-full bg-[#1da046] hover:bg-green-700 text-white font-bold py-3 rounded-sm transition shadow-sm mb-10 text-xs uppercase tracking-widest border-b-4 border-green-800 active:border-b-0 active:translate-y-1 block'>
+          <button 
+            onClick={handleAddToCart}
+            className='w-full bg-[#1da046] hover:bg-green-700 text-white font-bold py-3 rounded-sm transition shadow-sm mb-10 text-xs uppercase tracking-widest border-b-4 border-green-800 active:border-b-0 active:translate-y-1 block'
+          >
             Add to Cart
           </button>
         )}
@@ -290,42 +403,43 @@ export default function ProductDetail({ slug }: ProductDetailProps) {
       {/* WhatsApp Modal Popup */}
       {showWhatsAppPopup && (
         <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4'>
-          <div className='bg-white dark:bg-[#1e1e1e] p-8 rounded-sm shadow-xl max-w-sm w-full border border-gray-100 dark:border-gray-800 text-center relative animate-in fade-in zoom-in duration-200'>
+          <div className='bg-white dark:bg-background-dark p-6 sm:p-8 rounded-[20px] shadow-2xl w-[92%] max-w-[340px] sm:max-w-sm relative animate-in fade-in zoom-in duration-200 text-center border border-gray-100 dark:border-gray-800 flex flex-col items-center justify-center'>
             <button
               onClick={() => setShowWhatsAppPopup(false)}
               className='absolute top-4 right-4 text-gray-400 hover:text-black dark:hover:text-white transition'
             >
-              <span className='material-icons-outlined text-xl'>close</span>
+              <span className='material-symbols-outlined text-xl'>close</span>
             </button>
-            <div className='w-16 h-16 bg-green-100 dark:bg-green-900/30 text-[#25D366] rounded-full flex items-center justify-center mx-auto mb-4'>
-              <span className='material-icons-outlined text-3xl'>forum</span>
+
+            {/* Simple aesthetic icon */}
+            <div className='w-14 h-14 bg-black dark:bg-white text-white dark:text-black rounded-full flex items-center justify-center mb-5 shrink-0'>
+              <i className='fa-brands fa-whatsapp text-2xl mb-0.5'></i>
             </div>
-            <h3 className='text-xl font-display font-medium uppercase tracking-wide mb-2 line-clamp-1'>
-              WhatsApp Support
+
+            <h3 className='text-lg font-bold tracking-tight text-black dark:text-white mb-2'>
+              Chat with Us
             </h3>
-            <p className='text-xs font-bold text-gray-600 dark:text-gray-400 mb-8 leading-relaxed'>
-              You are about to be redirected to WhatsApp to chat with our
-              customer service.
-              <br />
-              <br />
-              Continue?
+            <p className='text-xs text-gray-500 dark:text-gray-400 mb-8 max-w-[240px] font-medium leading-relaxed'>
+              You will be redirected to WhatsApp to speak directly with our
+              team.
             </p>
-            <div className='flex gap-3'>
-              <button
-                onClick={() => setShowWhatsAppPopup(false)}
-                className='flex-1 py-3 border border-gray-200 dark:border-gray-800 text-xs font-bold uppercase tracking-widest hover:bg-gray-50 dark:hover:bg-gray-800 transition rounded-sm text-gray-700 dark:text-gray-300'
-              >
-                Cancel
-              </button>
+
+            <div className='w-full'>
               <a
                 href={`https://wa.me/6281234567890?text=${encodeURIComponent(`Hi Club Affection, I'm interested in the product: ${title}`)}`}
                 target='_blank'
                 rel='noopener noreferrer'
                 onClick={() => setShowWhatsAppPopup(false)}
-                className='flex-1 py-3 bg-[#25D366] hover:bg-green-500 text-white text-xs font-bold uppercase tracking-widest transition rounded-sm flex items-center justify-center shadow-md border-b-4 border-green-700 active:border-b-0 active:translate-y-1'
+                className='w-full py-3 bg-black hover:bg-gray-800 dark:bg-white dark:hover:bg-gray-200 text-white dark:text-black text-sm font-bold transition-colors rounded-[12px] flex items-center justify-center gap-2 mb-3'
               >
-                Chat
+                <span>Continue</span>
               </a>
+              <button
+                onClick={() => setShowWhatsAppPopup(false)}
+                className='text-[11px] font-bold text-gray-500 hover:text-black dark:hover:text-white transition-colors uppercase tracking-widest'
+              >
+                Cancel
+              </button>
             </div>
           </div>
         </div>
@@ -334,12 +448,12 @@ export default function ProductDetail({ slug }: ProductDetailProps) {
       {/* Voucher Modal Popup */}
       {showVoucherPopup && (
         <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4 text-left'>
-          <div className='bg-white dark:bg-[#121212] p-8 mt-10 rounded-sm shadow-2xl max-w-sm w-full relative animate-in fade-in zoom-in duration-300'>
+          <div className='bg-white dark:bg-background-dark p-6 sm:p-8 rounded-[20px] shadow-2xl w-[92%] max-w-[340px] sm:max-w-sm relative animate-in fade-in zoom-in duration-300'>
             <button
               onClick={() => setShowVoucherPopup(false)}
               className='absolute top-5 right-5 text-gray-400 hover:text-black dark:hover:text-white transition'
             >
-              <span className='material-icons-outlined text-lg'>close</span>
+              <span className='material-symbols-outlined text-lg'>close</span>
             </button>
 
             <div className='mb-8 text-center'>
@@ -392,6 +506,193 @@ export default function ProductDetail({ slug }: ProductDetailProps) {
             >
               Back to Product
             </button>
+          </div>
+        </div>
+      )}
+
+      {/* Fullscreen Image Modal Popup */}
+      {isFullscreenImage && (
+        <div
+          className='fixed inset-0 z-100 flex items-center justify-center bg-white/95 dark:bg-background-dark/95 backdrop-blur-sm p-4 animate-in fade-in duration-300'
+          onClick={() => setIsFullscreenImage(false)}
+        >
+          <button
+            onClick={() => setIsFullscreenImage(false)}
+            className='absolute top-6 right-6 lg:top-10 lg:right-10 text-gray-500 hover:text-black dark:text-gray-400 dark:hover:text-white transition-colors z-10 bg-gray-100 dark:bg-gray-800 p-3 rounded-full flex items-center justify-center'
+          >
+            <span className='material-symbols-outlined text-xl'>close</span>
+          </button>
+          <div
+            className='relative w-full h-full max-w-5xl max-h-[90vh] flex items-center justify-center animate-in zoom-in-95 duration-300'
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              alt='Product Full View Enlarged'
+              className='max-w-full max-h-full object-contain cursor-zoom-out'
+              src={selectedImage}
+              onClick={() => setIsFullscreenImage(false)}
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Added to Cart Success Modal (Image Reference Design) */}
+      {showAddedToCartModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-[2px] px-4 sm:px-6 transition-opacity py-4">
+          <div className="relative w-full max-w-3xl bg-white dark:bg-[#111111] rounded-2xl shadow-2xl overflow-hidden animate-in zoom-in-95 fade-in duration-200">
+            {/* Header & Close */}
+            <div className="flex items-center justify-between px-6 py-4 border-b border-gray-50 dark:border-gray-800">
+              <h2 className="text-[15px] font-bold text-black dark:text-white tracking-wide">
+                Product Added to Cart
+              </h2>
+              <button 
+                onClick={() => {
+                  setShowAddedToCartModal(false);
+                  setQuantity(1);
+                  setSelectedSize(null);
+                }}
+                className="text-black hover:text-gray-500 dark:text-white dark:hover:text-gray-300 transition-colors"
+                aria-label="Close modal"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M18 6L6 18M6 6l12 12"></path>
+                </svg>
+              </button>
+            </div>
+
+            {/* Content Body */}
+            <div className="px-6 pb-6 pt-5">
+              
+              {/* Product Added Overview Box */}
+              <div className="bg-[#f0f2f5] dark:bg-gray-900 rounded-xl p-3.5 flex flex-col sm:flex-row items-start sm:items-center gap-4 justify-between">
+                
+                {/* Left side: Image + Details */}
+                <div className="flex items-center gap-4 flex-1 overflow-hidden">
+                  <div className="w-[64px] h-[72px] shrink-0 bg-white dark:bg-gray-800 rounded border border-gray-100 dark:border-gray-700 relative overflow-hidden flex items-center justify-center p-1.5">
+                     <Image 
+                        src={selectedImage} 
+                        alt={title} 
+                        fill
+                        className="object-contain" // Keep aspect ratio without cropping
+                      />
+                  </div>
+                  <div className="flex flex-col min-w-0">
+                    <h3 className="text-[12px] sm:text-[14px] font-bold text-black dark:text-white tracking-wide uppercase leading-snug line-clamp-1 truncate">
+                      {title} {selectedSize && `- ${selectedSize}`}
+                    </h3>
+                    <p className="text-[12px] sm:text-[13px] font-semibold text-black dark:text-white mt-1">
+                      Rp {parsePrice(price).toLocaleString('id-ID')}
+                    </p>
+                    <p className="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5">
+                      {quantity} items
+                    </p>
+                  </div>
+                </div>
+
+                {/* Right side: CTAs */}
+                <div className="flex gap-3 w-full sm:w-auto mt-3 sm:mt-0 shrink-0">
+                  <Link 
+                    href="/cart"
+                    className="flex-1 sm:flex-none h-[38px] lg:h-[42px] px-5 flex items-center justify-center rounded-full border border-[#1da046] text-[#1da046] bg-white hover:bg-green-50 transition-colors text-[11px] lg:text-[13px] font-bold tracking-wide"
+                  >
+                    View Cart
+                  </Link>
+                  <Link 
+                    href="/checkout"
+                    className="flex-1 sm:flex-none h-[38px] lg:h-[42px] px-5 flex items-center justify-center rounded-full bg-[#1da046] hover:bg-green-700 text-white transition-colors text-[11px] lg:text-[13px] font-bold tracking-wide shadow-sm"
+                  >
+                    Buy It Now
+                  </Link>
+                </div>
+              </div>
+
+              {/* Separator */}
+              <div className="w-full h-px bg-gray-200 dark:bg-gray-800 my-6"></div>
+
+              {/* Recently Ordered Carousel Section */}
+              <div className="w-full">
+                <div className="flex justify-between items-center mb-4">
+                  <h3 className="text-[14px] font-bold text-black dark:text-white tracking-wide">
+                    Recently Ordered
+                  </h3>
+                  
+                  {/* Custom Swiper Nav Arrows */}
+                  <div className="flex items-center gap-1.5">
+                    <button className="swiper-button-prev-custom text-green-600 hover:text-green-700 p-1 disabled:opacity-30">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                    </button>
+                    <span className="text-gray-300 dark:text-gray-600 text-[12px]">|</span>
+                    <button className="swiper-button-next-custom text-green-600 hover:text-green-700 p-1 disabled:opacity-30">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div className="relative">
+                  <Swiper
+                    modules={[Navigation]}
+                    spaceBetween={16}
+                    slidesPerView={2.5}
+                    navigation={{
+                      prevEl: '.swiper-button-prev-custom',
+                      nextEl: '.swiper-button-next-custom',
+                    }}
+                    breakpoints={{
+                      640: { slidesPerView: 3.5 },
+                      768: { slidesPerView: 4.5 },
+                    }}
+                    className="pb-4"
+                  >
+                    {PRODUCTS.slice(3, 8).map((relatedProduct) => (
+                      <SwiperSlide key={relatedProduct.id}>
+                        <div className="group flex flex-col h-full cursor-pointer relative">
+                          <Link href={`/products/${relatedProduct.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')}`} className="flex-1 flex flex-col">
+                            {/* Image Container Aspect Ratio */}
+                            <div className="w-full aspect-3/4 rounded-lg overflow-hidden bg-[#f8f8f8] dark:bg-gray-800 relative mb-3">
+                              <Image
+                                src={relatedProduct.images?.[0] || relatedProduct.image}
+                                alt={relatedProduct.name}
+                                fill
+                                className="object-cover group-hover:scale-105 transition-transform duration-500"
+                              />
+                            </div>
+                            
+                            {/* Product Info */}
+                            <h4 className="text-[11px] font-bold text-black dark:text-white uppercase leading-tight tracking-wide mb-1 line-clamp-2">
+                              {relatedProduct.name}
+                            </h4>
+                            <p className="text-[11px] text-black dark:text-white font-medium">
+                              {relatedProduct.price}
+                            </p>
+                          </Link>
+                          
+                          {/* Quick Add icon overlay (bottom right of image) */}
+                          <button 
+                            onClick={() => {
+                              addToCart({
+                                id: relatedProduct.id.toString(),
+                                name: relatedProduct.name,
+                                price: parsePrice(relatedProduct.price),
+                                originalPrice: undefined,
+                                image: relatedProduct.images?.[0] || relatedProduct.image,
+                                variant: 'S', // Using variant instead of size, matching CartItem interface
+                                quantity: 1, // Need to specify quantity being added
+                                stock: relatedProduct.stock
+                              });
+                            }}
+                            className="absolute bottom-16 right-2 w-7 h-7 bg-white/90 backdrop-blur rounded-full flex items-center justify-center shadow-sm opacity-0 group-hover:opacity-100 transition-opacity text-black hover:bg-black hover:text-white"
+                            aria-label="Quick Add to Cart"
+                          >
+                            <span className="material-symbols-outlined text-[14px]">shopping_bag</span>
+                          </button>
+                        </div>
+                      </SwiperSlide>
+                    ))}
+                  </Swiper>
+                </div>
+              </div>
+
+            </div>
           </div>
         </div>
       )}
