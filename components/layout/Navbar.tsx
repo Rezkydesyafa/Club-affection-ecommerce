@@ -54,7 +54,7 @@ export default function Navbar() {
       >
         <div
           className={`
-          flex items-center justify-between h-[60px] px-4 lg:px-12
+          max-w-[1300px] mx-auto w-full flex items-center justify-between h-[60px] px-4 sm:px-8 xl:px-12
         `}
         >
           {/* Left: Search & Navigation */}
